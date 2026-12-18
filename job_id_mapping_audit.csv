@@ -1,0 +1,1069 @@
+VectorID,SQLiteRowID,OldJobID,Source,Title
+job_0,1,NET-F-001,Kaggle,.NET Developer
+job_1,2,NET-F-002,Kaggle,.NET Developer
+job_2,3,NET-F-003,Kaggle,.NET Developer
+job_3,4,NET-F-004,Kaggle,.NET Developer
+job_4,5,NET-F-005,Kaggle,.NET Developer
+job_5,6,NET-F-006,Kaggle,.NET Developer
+job_6,7,NET-F-007,Kaggle,.NET Developer
+job_7,8,NET-F-008,Kaggle,.NET Developer
+job_8,9,NET-F-009,Kaggle,.NET Developer
+job_9,10,NET-F-010,Kaggle,.NET Developer
+job_10,11,NET-E-011,Kaggle,.NET Developer
+job_11,12,NET-E-012,Kaggle,.NET Developer
+job_12,13,NET-E-013,Kaggle,.NET Developer
+job_13,14,NET-E-014,Kaggle,.NET Developer
+job_14,15,NET-E-015,Kaggle,.NET Developer
+job_15,16,NET-E-016,Kaggle,.NET Developer
+job_16,17,NET-E-017,Kaggle,.NET Developer
+job_17,18,NET-E-018,Kaggle,.NET Developer
+job_18,19,NET-E-019,Kaggle,.NET Developer
+job_19,20,NET-E-020,Kaggle,.NET Developer
+job_20,21,AI001,Kaggle,AI Engineer - Fresher
+job_21,22,AI002,Kaggle,AI Engineer - Fresher
+job_22,23,AI003,Kaggle,AI Engineer - Fresher
+job_23,24,AI004,Kaggle,AI Engineer - Fresher
+job_24,25,AI005,Kaggle,AI Engineer - Fresher
+job_25,26,AI006,Kaggle,AI Engineer - Fresher
+job_26,27,AI007,Kaggle,AI Engineer - Fresher
+job_27,28,AI008,Kaggle,AI Engineer - Fresher
+job_28,29,AI009,Kaggle,AI Engineer - Fresher
+job_29,30,AI010,Kaggle,AI Engineer - Experienced
+job_30,31,AI011,Kaggle,AI Engineer - Experienced
+job_31,32,AI012,Kaggle,AI Engineer - Experienced
+job_32,33,AI013,Kaggle,AI Engineer - Experienced
+job_33,34,AI014,Kaggle,AI Engineer - Experienced
+job_34,35,AI015,Kaggle,AI Engineer - Experienced
+job_35,36,AI016,Kaggle,AI Engineer - Experienced
+job_36,37,AI017,Kaggle,
+job_37,38,AI018,Kaggle,AI Engineer - Experienced
+job_38,39,AI019,Kaggle,AI Engineer - Experienced
+job_39,40,AI020,Kaggle,AI Engineer - Experienced
+job_40,41,AI-F-001,Kaggle,AI Prompt Engineer
+job_41,42,AI-F-002,Kaggle,AI Prompt Engineer
+job_42,43,AI-F-003,Kaggle,AI Prompt Engineer
+job_43,44,AI-F-004,Kaggle,AI Prompt Engineer
+job_44,45,AI-F-005,Kaggle,AI Prompt Engineer
+job_45,46,AI-F-006,Kaggle,AI Prompt Engineer
+job_46,47,AI-F-007,Kaggle,AI Prompt Engineer
+job_47,48,AI-F-008,Kaggle,AI Prompt Engineer
+job_48,49,AI-F-009,Kaggle,AI Prompt Engineer
+job_49,50,AI-F-010,Kaggle,AI Prompt Engineer
+job_50,51,AI-E-011,Kaggle,AI Prompt Engineer
+job_51,52,AI-E-012,Kaggle,AI Prompt Engineer
+job_52,53,AI-E-013,Kaggle,AI Prompt Engineer
+job_53,54,AI-E-014,Kaggle,AI Prompt Engineer
+job_54,55,AI-E-015,Kaggle,AI Prompt Engineer
+job_55,56,AI-E-016,Kaggle,AI Prompt Engineer
+job_56,57,AI-E-017,Kaggle,AI Prompt Engineer
+job_57,58,AI-E-018,Kaggle,AI Prompt Engineer
+job_58,59,AI-E-019,Kaggle,AI Prompt Engineer
+job_59,60,AI-E-020,Kaggle,AI Prompt Engineer
+job_60,61,AND-F-01,Kaggle,Android Developer Intern
+job_61,62,AND-F-02,Kaggle,Junior Android Developer
+job_62,63,AND-F-03,Kaggle,Android App Developer Trainee
+job_63,64,AND-F-04,Kaggle,Entry-level Android Developer
+job_64,65,AND-F-05,Kaggle,Android Developer Intern
+job_65,66,AND-F-06,Kaggle,Associate Android Developer
+job_66,67,AND-F-07,Kaggle,Trainee Android App Developer
+job_67,68,AND-F-08,Kaggle,Junior Android Engineer
+job_68,69,AND-F-09,Kaggle,Android Development Intern
+job_69,70,AND-F-10,Kaggle,Android Developer Trainee
+job_70,71,AND-E-01,Kaggle,Android Developer
+job_71,72,AND-E-02,Kaggle,Senior Android Developer
+job_72,73,AND-E-03,Kaggle,Lead Android Engineer
+job_73,74,AND-E-04,Kaggle,Android Solutions Engineer
+job_74,75,AND-E-05,Kaggle,Principal Android Developer
+job_75,76,AND-E-06,Kaggle,Android Tech Lead
+job_76,77,AND-E-07,Kaggle,Senior Android Engineer
+job_77,78,AND-E-08,Kaggle,Android Architect
+job_78,79,AND-E-09,Kaggle,Android Solutions Architect
+job_79,80,AND-E-10,Kaggle,Principal Android Engineer
+job_80,81,AR-F-001,Kaggle,AR/VR Developer
+job_81,82,AR-F-002,Kaggle,AR/VR Developer
+job_82,83,AR-F-003,Kaggle,AR/VR Developer
+job_83,84,AR-F-004,Kaggle,AR/VR Developer
+job_84,85,AR-F-005,Kaggle,AR/VR Developer
+job_85,86,AR-E-006,Kaggle,AR/VR Developer
+job_86,87,AR-E-007,Kaggle,AR/VR Developer
+job_87,88,AR-E-008,Kaggle,AR/VR Developer
+job_88,89,AR-E-009,Kaggle,AR/VR Developer
+job_89,90,AR-E-010,Kaggle,AR/VR Developer
+job_90,91,AR-E-011,Kaggle,AR/VR Developer
+job_91,92,AR-E-012,Kaggle,AR/VR Developer
+job_92,93,AR-E-013,Kaggle,AR/VR Developer
+job_93,94,AR-E-014,Kaggle,AR/VR Developer
+job_94,95,AR-E-015,Kaggle,AR/VR Developer
+job_95,96,AR-E-016,Kaggle,AR/VR Developer
+job_96,97,AR-E-017,Kaggle,AR/VR Developer
+job_97,98,AR-E-018,Kaggle,AR/VR Developer
+job_98,99,AR-E-019,Kaggle,AR/VR Developer
+job_99,100,AR-E-020,Kaggle,AR/VR Developer
+job_100,101,1,Kaggle,Backend Developer - Entry Level
+job_101,102,2,Kaggle,Backend Developer - Entry Level
+job_102,103,3,Kaggle,Backend Developer - Entry Level
+job_103,104,4,Kaggle,Backend Developer - Entry Level
+job_104,105,5,Kaggle,Backend Developer - Entry Level
+job_105,106,6,Kaggle,Backend Developer - Entry Level
+job_106,107,7,Kaggle,Backend Developer - Entry Level
+job_107,108,8,Kaggle,Backend Developer - Entry Level
+job_108,109,9,Kaggle,Backend Developer - Entry Level
+job_109,110,10,Kaggle,Backend Developer - Entry Level
+job_110,111,11,Kaggle,Backend Developer - Experienced
+job_111,112,12,Kaggle,Backend Developer - Experienced
+job_112,113,13,Kaggle,Backend Developer - Experienced
+job_113,114,14,Kaggle,Backend Developer - Experienced
+job_114,115,15,Kaggle,Backend Developer - Experienced
+job_115,116,16,Kaggle,Backend Developer - Experienced
+job_116,117,17,Kaggle,Backend Developer - Experienced
+job_117,118,18,Kaggle,Backend Developer - Experienced
+job_118,119,19,Kaggle,Backend Developer - Experienced
+job_119,120,20,Kaggle,Backend Developer - Experienced
+job_120,121,BDS-F-001,Kaggle,Big Data Specialist
+job_121,122,BDS-F-002,Kaggle,Big Data Specialist
+job_122,123,BDS-F-003,Kaggle,Big Data Specialist
+job_123,124,BDS-F-004,Kaggle,Big Data Specialist
+job_124,125,BDS-F-005,Kaggle,Big Data Specialist
+job_125,126,BDS-F-006,Kaggle,Big Data Specialist
+job_126,127,BDS-F-007,Kaggle,Big Data Specialist
+job_127,128,BDS-F-008,Kaggle,Big Data Specialist
+job_128,129,BDS-F-009,Kaggle,Big Data Specialist
+job_129,130,BDS-F-010,Kaggle,Big Data Specialist
+job_130,131,BDS-E-011,Kaggle,Big Data Specialist
+job_131,132,BDS-E-012,Kaggle,Big Data Specialist
+job_132,133,BDS-E-013,Kaggle,Big Data Specialist
+job_133,134,BDS-E-014,Kaggle,Big Data Specialist
+job_134,135,BDS-E-015,Kaggle,Big Data Specialist
+job_135,136,BDS-E-016,Kaggle,Big Data Specialist
+job_136,137,BDS-E-017,Kaggle,Big Data Specialist
+job_137,138,BDS-E-018,Kaggle,Big Data Specialist
+job_138,139,BDS-E-019,Kaggle,Big Data Specialist
+job_139,140,BDS-E-020,Kaggle,Big Data Specialist
+job_140,141,BD-F-001,Kaggle,Blockchain Developer
+job_141,142,BD-F-002,Kaggle,Blockchain Developer
+job_142,143,BD-F-003,Kaggle,Blockchain Developer
+job_143,144,BD-F-004,Kaggle,Blockchain Developer
+job_144,145,BD-F-005,Kaggle,Blockchain Developer
+job_145,146,BD-F-006,Kaggle,Blockchain Developer
+job_146,147,BD-F-007,Kaggle,Blockchain Developer
+job_147,148,BD-F-008,Kaggle,Blockchain Developer
+job_148,149,BD-F-009,Kaggle,Blockchain Developer
+job_149,150,BD-F-010,Kaggle,Blockchain Developer
+job_150,151,BD-E-011,Kaggle,Blockchain Developer
+job_151,152,BD-E-012,Kaggle,Blockchain Developer
+job_152,153,BD-E-013,Kaggle,Blockchain Developer
+job_153,154,BD-E-014,Kaggle,Blockchain Developer
+job_154,155,BD-E-015,Kaggle,Blockchain Developer
+job_155,156,BD-E-016,Kaggle,Blockchain Developer
+job_156,157,BD-E-017,Kaggle,Blockchain Developer
+job_157,158,BD-E-018,Kaggle,Blockchain Developer
+job_158,159,BD-E-019,Kaggle,Blockchain Developer
+job_159,160,BD-E-020,Kaggle,Blockchain Developer
+job_160,161,BA-101,Kaggle,Business Analyst
+job_161,162,BA-102,Kaggle,Business Analyst
+job_162,163,BA-103,Kaggle,Business Analyst
+job_163,164,BA-104,Kaggle,Business Analyst
+job_164,165,BA-105,Kaggle,Business Analyst
+job_165,166,BA-106,Kaggle,Business Analyst
+job_166,167,BA-107,Kaggle,Business Analyst
+job_167,168,BA-108,Kaggle,Business Analyst
+job_168,169,BA-109,Kaggle,Business Analyst
+job_169,170,BA-110,Kaggle,Business Analyst
+job_170,171,BA-111,Kaggle,Business Analyst
+job_171,172,BA-112,Kaggle,Business Analyst
+job_172,173,BA-113,Kaggle,Business Analyst
+job_173,174,BA-114,Kaggle,Business Analyst
+job_174,175,BA-115,Kaggle,Business Analyst
+job_175,176,BA-116,Kaggle,Business Analyst
+job_176,177,BA-117,Kaggle,Business Analyst
+job_177,178,BA-118,Kaggle,Business Analyst
+job_178,179,BA-119,Kaggle,Business Analyst
+job_179,180,BA-120,Kaggle,Business Analyst
+job_180,181,BI001,Kaggle,BI Analyst - Fresher
+job_181,182,BI002,Kaggle,BI Analyst - Fresher
+job_182,183,BI003,Kaggle,BI Analyst - Fresher
+job_183,184,BI004,Kaggle,BI Analyst - Fresher
+job_184,185,BI005,Kaggle,BI Analyst - Fresher
+job_185,186,BI006,Kaggle,BI Analyst - Fresher
+job_186,187,BI007,Kaggle,BI Analyst - Fresher
+job_187,188,BI008,Kaggle,BI Analyst - Fresher
+job_188,189,BI009,Kaggle,BI Analyst - Fresher
+job_189,190,BI010,Kaggle,BI Analyst - Experienced
+job_190,191,BI011,Kaggle,BI Analyst - Experienced
+job_191,192,BI012,Kaggle,BI Analyst - Experienced
+job_192,193,BI013,Kaggle,BI Analyst - Experienced
+job_193,194,BI014,Kaggle,BI Analyst - Experienced
+job_194,195,BI015,Kaggle,BI Analyst - Experienced
+job_195,196,BI016,Kaggle,BI Analyst - Experienced
+job_196,197,BI017,Kaggle,BI Analyst - Experienced
+job_197,198,BI018,Kaggle,BI Analyst - Experienced
+job_198,199,BI019,Kaggle,BI Analyst - Experienced
+job_199,200,BI020,Kaggle,BI Analyst - Experienced
+job_200,201,CA001,Kaggle,Cloud Architect
+job_201,202,CA002,Kaggle,Cloud Solutions Associate
+job_202,203,CA003,Kaggle,Junior Cloud Engineer
+job_203,204,CA004,Kaggle,Cloud Trainee
+job_204,205,CA005,Kaggle,Associate Cloud Architect
+job_205,206,CA006,Kaggle,Cloud Engineer
+job_206,207,CA007,Kaggle,Senior Cloud Architect
+job_207,208,CA008,Kaggle,Lead Cloud Solutions Architect
+job_208,209,CA009,Kaggle,Cloud Security Architect
+job_209,210,CA010,Kaggle,DevOps Cloud Architect
+job_210,211,CA011,Kaggle,Cloud Infrastructure Architect
+job_211,212,CA012,Kaggle,Multi-Cloud Architect
+job_212,213,CA013,Kaggle,Cloud Migration Specialist
+job_213,214,CA014,Kaggle,Cloud Automation Engineer
+job_214,215,CA015,Kaggle,Cloud Platform Architect
+job_215,216,CA016,Kaggle,Cloud DevSecOps Architect
+job_216,217,CA017,Kaggle,Enterprise Cloud Architect
+job_217,218,CA018,Kaggle,Hybrid Cloud Architect
+job_218,219,CA019,Kaggle,Cloud Cost Optimization Architect
+job_219,220,CA020,Kaggle,Cloud Infrastructure Security Architect
+job_220,221,CL001,Kaggle,Cloud Engineer - Fresher
+job_221,222,CL002,Kaggle,Cloud Engineer - Fresher
+job_222,223,CL003,Kaggle,Cloud Engineer - Fresher
+job_223,224,CL004,Kaggle,Cloud Engineer - Fresher
+job_224,225,CL005,Kaggle,Cloud Engineer - Fresher
+job_225,226,CL006,Kaggle,Cloud Engineer - Fresher
+job_226,227,CL007,Kaggle,Cloud Engineer - Fresher
+job_227,228,CL008,Kaggle,Cloud Engineer - Fresher
+job_228,229,CL009,Kaggle,Cloud Engineer - Fresher
+job_229,230,CL010,Kaggle,Cloud Engineer - Experienced
+job_230,231,CL011,Kaggle,Cloud Engineer - Experienced
+job_231,232,CL012,Kaggle,Cloud Engineer - Experienced
+job_232,233,CL013,Kaggle,Cloud Engineer - Experienced
+job_233,234,CL014,Kaggle,Cloud Engineer - Experienced
+job_234,235,CL015,Kaggle,Cloud Engineer - Experienced
+job_235,236,CL016,Kaggle,Cloud Engineer - Experienced
+job_236,237,CL017,Kaggle,Cloud Engineer - Experienced
+job_237,238,CL018,Kaggle,Cloud Engineer - Experienced
+job_238,239,CL019,Kaggle,Cloud Engineer - Experienced
+job_239,240,CL020,Kaggle,Cloud Engineer - Experienced
+job_240,241,CW-001,Kaggle,Content Writer
+job_241,242,CW-002,Kaggle,Content Writer
+job_242,243,CW-003,Kaggle,Content Writer
+job_243,244,CW-004,Kaggle,Content Writer
+job_244,245,CW-005,Kaggle,Content Writer
+job_245,246,CW-006,Kaggle,Content Writer
+job_246,247,CW-007,Kaggle,Content Writer
+job_247,248,CW-008,Kaggle,Content Writer
+job_248,249,CW-009,Kaggle,Content Writer
+job_249,250,CW-010,Kaggle,Content Writer
+job_250,251,CW-011,Kaggle,Content Writer
+job_251,252,CW-012,Kaggle,Content Writer
+job_252,253,CW-013,Kaggle,Content Writer
+job_253,254,CW-014,Kaggle,Content Writer
+job_254,255,CW-015,Kaggle,Content Writer
+job_255,256,CW-016,Kaggle,Content Writer
+job_256,257,CW-017,Kaggle,Content Writer
+job_257,258,CW-018,Kaggle,Content Writer
+job_258,259,CW-019,Kaggle,Content Writer
+job_259,260,CW-020,Kaggle,Content Writer
+job_260,261,CW-101,Kaggle,Copywriter
+job_261,262,CW-102,Kaggle,Copywriter
+job_262,263,CW-103,Kaggle,Copywriter
+job_263,264,CW-104,Kaggle,Copywriter
+job_264,265,CW-105,Kaggle,Copywriter
+job_265,266,CW-106,Kaggle,Copywriter
+job_266,267,CW-107,Kaggle,Copywriter
+job_267,268,CW-108,Kaggle,Copywriter
+job_268,269,CW-109,Kaggle,Copywriter
+job_269,270,CW-110,Kaggle,Copywriter
+job_270,271,CW-111,Kaggle,Copywriter
+job_271,272,CW-112,Kaggle,Copywriter
+job_272,273,CW-113,Kaggle,Copywriter
+job_273,274,CW-114,Kaggle,Copywriter
+job_274,275,CW-115,Kaggle,Copywriter
+job_275,276,CW-116,Kaggle,Copywriter
+job_276,277,CW-117,Kaggle,Copywriter
+job_277,278,CW-118,Kaggle,Copywriter
+job_278,279,CW-119,Kaggle,Copywriter
+job_279,280,CW-120,Kaggle,Copywriter
+job_280,281,CSA-F-001,Kaggle,Cybersecurity Analyst
+job_281,282,CSA-F-002,Kaggle,Junior Security Analyst
+job_282,283,CSA-F-003,Kaggle,Cybersecurity Intern
+job_283,284,CSA-F-004,Kaggle,Associate Cybersecurity Analyst
+job_284,285,CSA-F-005,Kaggle,Entry-Level Security Analyst
+job_285,286,CSA-F-006,Kaggle,Trainee Security Analyst
+job_286,287,CSA-F-007,Kaggle,Cybersecurity Support Analyst
+job_287,288,CSA-F-008,Kaggle,Graduate Security Analyst
+job_288,289,CSA-F-009,Kaggle,Cybersecurity Trainee
+job_289,290,CSA-F-010,Kaggle,Information Security Analyst - Fresher
+job_290,291,CSA-E-011,Kaggle,Cybersecurity Analyst
+job_291,292,CSA-E-012,Kaggle,Senior Security Analyst
+job_292,293,CSA-E-013,Kaggle,SOC Analyst
+job_293,294,CSA-E-014,Kaggle,Lead Cybersecurity Analyst
+job_294,295,CSA-E-015,Kaggle,Cybersecurity Risk Analyst
+job_295,296,CSA-E-016,Kaggle,Cloud Security Analyst
+job_296,297,CSA-E-017,Kaggle,Information Security Specialist
+job_297,298,CSA-E-018,Kaggle,Cyber Defense Analyst
+job_298,299,CSA-E-019,Kaggle,Senior Incident Response Analyst
+job_299,300,CSA-E-020,Kaggle,Principal Security Analyst
+job_300,301,DA001,Kaggle,Data Analyst - Fresher
+job_301,302,DA002,Kaggle,Data Analyst - Fresher
+job_302,303,DA003,Kaggle,Data Analyst - Fresher
+job_303,304,DA004,Kaggle,Data Analyst - Fresher
+job_304,305,DA005,Kaggle,Data Analyst - Fresher
+job_305,306,DA006,Kaggle,Data Analyst - Fresher
+job_306,307,DA007,Kaggle,Data Analyst - Fresher
+job_307,308,DA008,Kaggle,Data Analyst - Fresher
+job_308,309,DA009,Kaggle,Data Analyst - Fresher
+job_309,310,DA010,Kaggle,Data Analyst - Experienced
+job_310,311,DA011,Kaggle,Data Analyst - Experienced
+job_311,312,DA012,Kaggle,Data Analyst - Experienced
+job_312,313,DA013,Kaggle,Data Analyst - Experienced
+job_313,314,DA014,Kaggle,Data Analyst - Experienced
+job_314,315,DA015,Kaggle,Data Analyst - Experienced
+job_315,316,DA016,Kaggle,Data Analyst - Experienced
+job_316,317,DA017,Kaggle,Data Analyst - Experienced
+job_317,318,DA018,Kaggle,Data Analyst - Experienced
+job_318,319,DA019,Kaggle,Data Analyst - Experienced
+job_319,320,DA020,Kaggle,Data Analyst - Experienced
+job_320,321,DE-F-001,Kaggle,Data Engineer
+job_321,322,DE-F-002,Kaggle,Data Engineer
+job_322,323,DE-F-003,Kaggle,Data Engineer
+job_323,324,DE-F-004,Kaggle,Data Engineer
+job_324,325,DE-F-005,Kaggle,Data Engineer
+job_325,326,DE-F-006,Kaggle,Data Engineer
+job_326,327,DE-F-007,Kaggle,Data Engineer
+job_327,328,DE-F-008,Kaggle,Data Engineer
+job_328,329,DE-F-009,Kaggle,Data Engineer
+job_329,330,DE-F-010,Kaggle,Data Engineer
+job_330,331,DE-E-001,Kaggle,Data Engineer
+job_331,332,DE-E-002,Kaggle,Data Engineer
+job_332,333,DE-E-003,Kaggle,Data Engineer
+job_333,334,DE-E-004,Kaggle,Data Engineer
+job_334,335,DE-E-005,Kaggle,Data Engineer
+job_335,336,DE-E-006,Kaggle,Data Engineer
+job_336,337,DE-E-007,Kaggle,Data Engineer
+job_337,338,DE-E-008,Kaggle,Data Engineer
+job_338,339,DE-E-009,Kaggle,Data Engineer
+job_339,340,DE-E-010,Kaggle,Data Engineer
+job_340,341,DS-F1,Kaggle,Data Scientist - Entry Level
+job_341,342,DS-F2,Kaggle,Junior Data Scientist
+job_342,343,DS-F3,Kaggle,Data Analyst / Data Scientist Intern
+job_343,344,DS-F4,Kaggle,Data Scientist - Fresher
+job_344,345,DS-F5,Kaggle,Junior Machine Learning Engineer
+job_345,346,DS-F6,Kaggle,Entry Level Data Scientist
+job_346,347,DS-F7,Kaggle,Data Science Intern
+job_347,348,DS-F8,Kaggle,Fresher Data Scientist
+job_348,349,DS-F9,Kaggle,Data Science Associate
+job_349,350,DS-E1,Kaggle,Data Scientist - Experienced
+job_350,351,DS-S1,Kaggle,Senior Data Scientist
+job_351,352,DS-S2,Kaggle,Lead Data Scientist
+job_352,353,DS-S3,Kaggle,Principal Data Scientist
+job_353,354,DS-S4,Kaggle,Machine Learning Scientist
+job_354,355,DS-S5,Kaggle,Senior Machine Learning Engineer
+job_355,356,DS-S6,Kaggle,Lead Machine Learning Scientist
+job_356,357,DS-S7,Kaggle,Data Science Team Lead
+job_357,358,1,Kaggle,DevOps Engineer - Fresher
+job_358,359,2,Kaggle,DevOps Engineer - Fresher
+job_359,360,3,Kaggle,DevOps Engineer - Fresher
+job_360,361,4,Kaggle,DevOps Engineer - Fresher
+job_361,362,5,Kaggle,DevOps Engineer - Fresher
+job_362,363,6,Kaggle,DevOps Engineer - Fresher
+job_363,364,7,Kaggle,DevOps Engineer - Fresher
+job_364,365,8,Kaggle,DevOps Engineer - Fresher
+job_365,366,9,Kaggle,DevOps Engineer - Fresher
+job_366,367,10,Kaggle,DevOps Engineer - Experienced
+job_367,368,DMS-F-001,Kaggle,Digital Marketing Specialist
+job_368,369,DMS-F-002,Kaggle,Digital Marketing Specialist
+job_369,370,DMS-F-003,Kaggle,Digital Marketing Specialist
+job_370,371,DMS-F-004,Kaggle,Digital Marketing Specialist
+job_371,372,DMS-F-005,Kaggle,Digital Marketing Specialist
+job_372,373,DMS-E-006,Kaggle,Digital Marketing Specialist
+job_373,374,DMS-E-007,Kaggle,Digital Marketing Specialist
+job_374,375,DMS-E-008,Kaggle,Digital Marketing Specialist
+job_375,376,DMS-E-009,Kaggle,Digital Marketing Specialist
+job_376,377,DMS-E-010,Kaggle,Digital Marketing Specialist
+job_377,378,DMS-E-011,Kaggle,Digital Marketing Specialist
+job_378,379,DMS-E-012,Kaggle,Digital Marketing Specialist
+job_379,380,DMS-E-013,Kaggle,Digital Marketing Specialist
+job_380,381,DMS-E-014,Kaggle,Digital Marketing Specialist
+job_381,382,DMS-E-015,Kaggle,Digital Marketing Specialist
+job_382,383,DMS-E-016,Kaggle,Digital Marketing Specialist
+job_383,384,DMS-E-017,Kaggle,Digital Marketing Specialist
+job_384,385,DMS-E-018,Kaggle,Digital Marketing Specialist
+job_385,386,DMS-E-019,Kaggle,Digital Marketing Specialist
+job_386,387,DMS-E-020,Kaggle,Digital Marketing Specialist
+job_387,388,ETH-F-001,Kaggle,Ethical Hacker
+job_388,389,ETH-F-002,Kaggle,Ethical Hacker
+job_389,390,ETH-F-003,Kaggle,Ethical Hacker
+job_390,391,ETH-F-004,Kaggle,Ethical Hacker
+job_391,392,ETH-F-005,Kaggle,Ethical Hacker
+job_392,393,ETH-E-006,Kaggle,Ethical Hacker
+job_393,394,ETH-E-007,Kaggle,Ethical Hacker
+job_394,395,ETH-E-008,Kaggle,Ethical Hacker
+job_395,396,ETH-E-009,Kaggle,Ethical Hacker
+job_396,397,ETH-E-010,Kaggle,Ethical Hacker
+job_397,398,ETH-E-011,Kaggle,Ethical Hacker
+job_398,399,ETH-E-012,Kaggle,Ethical Hacker
+job_399,400,ETH-E-013,Kaggle,Ethical Hacker
+job_400,401,ETH-E-014,Kaggle,Ethical Hacker
+job_401,402,ETH-E-015,Kaggle,Ethical Hacker
+job_402,403,ETH-E-016,Kaggle,Ethical Hacker
+job_403,404,ETH-E-017,Kaggle,Ethical Hacker
+job_404,405,ETH-E-018,Kaggle,Ethical Hacker
+job_405,406,ETH-E-019,Kaggle,Ethical Hacker
+job_406,407,ETH-E-020,Kaggle,Ethical Hacker
+job_407,408,FE-F-001,Kaggle,Fintech Engineer
+job_408,409,FE-F-002,Kaggle,Fintech Engineer
+job_409,410,FE-F-003,Kaggle,Fintech Engineer
+job_410,411,FE-F-004,Kaggle,Fintech Engineer
+job_411,412,FE-F-005,Kaggle,Fintech Engineer
+job_412,413,FE-F-006,Kaggle,Fintech Engineer
+job_413,414,FE-F-007,Kaggle,Fintech Engineer
+job_414,415,FE-F-008,Kaggle,Fintech Engineer
+job_415,416,FE-F-009,Kaggle,Fintech Engineer
+job_416,417,FE-F-010,Kaggle,Fintech Engineer
+job_417,418,FE-E-011,Kaggle,Fintech Engineer
+job_418,419,FE-E-012,Kaggle,Fintech Engineer
+job_419,420,FE-E-013,Kaggle,Fintech Engineer
+job_420,421,FE-E-014,Kaggle,Fintech Engineer
+job_421,422,FE-E-015,Kaggle,Fintech Engineer
+job_422,423,FE-E-016,Kaggle,Fintech Engineer
+job_423,424,FE-E-017,Kaggle,Fintech Engineer
+job_424,425,FE-E-018,Kaggle,Fintech Engineer
+job_425,426,FE-E-019,Kaggle,Fintech Engineer
+job_426,427,FE-E-020,Kaggle,Fintech Engineer
+job_427,428,FE001,Kaggle,Frontend Developer - Entry Level
+job_428,429,FE002,Kaggle,Frontend Developer - Entry Level
+job_429,430,FE003,Kaggle,Frontend Developer - Entry Level
+job_430,431,FE004,Kaggle,Frontend Developer - Entry Level
+job_431,432,FE005,Kaggle,Frontend Developer - Entry Level
+job_432,433,FE006,Kaggle,Frontend Developer - Entry Level
+job_433,434,FE007,Kaggle,Frontend Developer - Entry Level
+job_434,435,FE008,Kaggle,Frontend Developer - Entry Level
+job_435,436,FE009,Kaggle,Frontend Developer - Entry Level
+job_436,437,FE010,Kaggle,Frontend Developer - Entry Level
+job_437,438,FE011,Kaggle,Frontend Developer - Experienced
+job_438,439,FE012,Kaggle,Frontend Developer - Experienced
+job_439,440,FE013,Kaggle,Frontend Developer - Experienced
+job_440,441,FE014,Kaggle,Frontend Developer - Experienced
+job_441,442,FE015,Kaggle,Frontend Developer - Experienced
+job_442,443,FE016,Kaggle,Frontend Developer - Experienced
+job_443,444,FE017,Kaggle,Frontend Developer - Experienced
+job_444,445,FE018,Kaggle,Frontend Developer - Experienced
+job_445,446,1,Kaggle,Full Stack Developer - Entry Level
+job_446,447,2,Kaggle,Full Stack Developer - Entry Level
+job_447,448,3,Kaggle,Full Stack Developer - Entry Level
+job_448,449,4,Kaggle,Full Stack Developer - Entry Level
+job_449,450,5,Kaggle,Full Stack Developer - Entry Level
+job_450,451,6,Kaggle,Full Stack Developer - Entry Level
+job_451,452,7,Kaggle,Full Stack Developer - Entry Level
+job_452,453,8,Kaggle,Full Stack Developer - Entry Level
+job_453,454,9,Kaggle,Full Stack Developer - Entry Level
+job_454,455,10,Kaggle,Full Stack Developer - Entry Level
+job_455,456,11,Kaggle,Full Stack Developer - Experienced
+job_456,457,12,Kaggle,Full Stack Developer - Experienced
+job_457,458,13,Kaggle,Full Stack Developer - Experienced
+job_458,459,14,Kaggle,Full Stack Developer - Experienced
+job_459,460,15,Kaggle,Full Stack Developer - Experienced
+job_460,461,16,Kaggle,Full Stack Developer - Experienced
+job_461,462,17,Kaggle,Full Stack Developer - Experienced
+job_462,463,18,Kaggle,Full Stack Developer - Experienced
+job_463,464,19,Kaggle,Full Stack Developer - Experienced
+job_464,465,20,Kaggle,Full Stack Developer - Experienced
+job_465,466,GD-F-001,Kaggle,Game Developer
+job_466,467,GD-F-002,Kaggle,Game Developer
+job_467,468,GD-F-003,Kaggle,Game Developer
+job_468,469,GD-F-004,Kaggle,Game Developer
+job_469,470,GD-F-005,Kaggle,Game Developer
+job_470,471,GD-E-006,Kaggle,Game Developer
+job_471,472,GD-E-007,Kaggle,Game Developer
+job_472,473,GD-E-008,Kaggle,Game Developer
+job_473,474,GD-E-009,Kaggle,Game Developer
+job_474,475,GD-E-010,Kaggle,Game Developer
+job_475,476,GD-E-011,Kaggle,Game Developer
+job_476,477,GD-E-012,Kaggle,Game Developer
+job_477,478,GD-E-013,Kaggle,Game Developer
+job_478,479,GD-E-014,Kaggle,Game Developer
+job_479,480,GD-E-015,Kaggle,Game Developer
+job_480,481,GD-E-016,Kaggle,Game Developer
+job_481,482,GD-E-017,Kaggle,Game Developer
+job_482,483,GD-E-018,Kaggle,Game Developer
+job_483,484,GD-E-019,Kaggle,Game Developer
+job_484,485,GD-E-020,Kaggle,Game Developer
+job_485,486,GD-101,Kaggle,Graphic Designer
+job_486,487,GD-102,Kaggle,Graphic Designer
+job_487,488,GD-103,Kaggle,Graphic Designer
+job_488,489,GD-104,Kaggle,Graphic Designer
+job_489,490,GD-105,Kaggle,Graphic Designer
+job_490,491,GD-106,Kaggle,Graphic Designer
+job_491,492,GD-107,Kaggle,Graphic Designer
+job_492,493,GD-108,Kaggle,Graphic Designer
+job_493,494,GD-109,Kaggle,Graphic Designer
+job_494,495,GD-110,Kaggle,Graphic Designer
+job_495,496,GD-111,Kaggle,Graphic Designer
+job_496,497,GD-112,Kaggle,Graphic Designer
+job_497,498,GD-113,Kaggle,Graphic Designer
+job_498,499,GD-114,Kaggle,Graphic Designer
+job_499,500,GD-115,Kaggle,Graphic Designer
+job_500,501,GD-116,Kaggle,Graphic Designer
+job_501,502,GD-117,Kaggle,Graphic Designer
+job_502,503,GD-118,Kaggle,Graphic Designer
+job_503,504,GD-119,Kaggle,Graphic Designer
+job_504,505,GD-120,Kaggle,Graphic Designer
+job_505,506,IOS-F-01,Kaggle,iOS Mobile Developer
+job_506,507,IOS-F-02,Kaggle,Junior iOS Developer
+job_507,508,IOS-F-03,Kaggle,iOS App Developer Intern
+job_508,509,IOS-F-04,Kaggle,Entry-level iOS Developer
+job_509,510,IOS-F-05,Kaggle,Graduate iOS Developer
+job_510,511,IOS-F-06,Kaggle,Trainee iOS Developer
+job_511,512,IOS-F-07,Kaggle,Junior Swift Developer
+job_512,513,IOS-F-08,Kaggle,iOS Developer Trainee
+job_513,514,IOS-F-09,Kaggle,Associate iOS Engineer
+job_514,515,IOS-F-10,Kaggle,iOS Junior Developer
+job_515,516,IOS-E-01,Kaggle,iOS Developer
+job_516,517,IOS-E-02,Kaggle,iOS Application Developer
+job_517,518,IOS-E-03,Kaggle,Senior iOS Developer
+job_518,519,IOS-E-04,Kaggle,Lead iOS Engineer
+job_519,520,IOS-E-05,Kaggle,iOS Mobile App Engineer
+job_520,521,IOS-E-06,Kaggle,iOS Solutions Engineer
+job_521,522,IOS-E-07,Kaggle,iOS Architect
+job_522,523,IOS-E-08,Kaggle,iOS Tech Lead
+job_523,524,IOS-E-09,Kaggle,Principal iOS Developer
+job_524,525,IOS-E-10,Kaggle,Senior iOS Engineer
+job_525,526,IOT-F-001,Kaggle,IoT Engineer
+job_526,527,IOT-F-002,Kaggle,IoT Engineer
+job_527,528,IOT-F-003,Kaggle,IoT Engineer
+job_528,529,IOT-F-004,Kaggle,IoT Engineer
+job_529,530,IOT-F-005,Kaggle,IoT Engineer
+job_530,531,IOT-E-006,Kaggle,IoT Engineer
+job_531,532,IOT-E-007,Kaggle,IoT Engineer
+job_532,533,IOT-E-008,Kaggle,IoT Engineer
+job_533,534,IOT-E-009,Kaggle,IoT Engineer
+job_534,535,IOT-E-010,Kaggle,IoT Engineer
+job_535,536,IOT-E-011,Kaggle,IoT Engineer
+job_536,537,IOT-E-012,Kaggle,IoT Engineer
+job_537,538,IOT-E-013,Kaggle,IoT Engineer
+job_538,539,IOT-E-014,Kaggle,IoT Engineer
+job_539,540,JS-F-001,Kaggle,JavaScript Developer
+job_540,541,JS-F-002,Kaggle,JavaScript Developer
+job_541,542,JS-F-003,Kaggle,JavaScript Developer
+job_542,543,JS-F-004,Kaggle,JavaScript Developer
+job_543,544,JS-F-005,Kaggle,JavaScript Developer
+job_544,545,JS-E-006,Kaggle,JavaScript Developer
+job_545,546,JS-E-007,Kaggle,JavaScript Developer
+job_546,547,JS-E-008,Kaggle,JavaScript Developer
+job_547,548,JS-E-009,Kaggle,JavaScript Developer
+job_548,549,JS-E-010,Kaggle,JavaScript Developer
+job_549,550,JS-E-011,Kaggle,JavaScript Developer
+job_550,551,JS-E-012,Kaggle,JavaScript Developer
+job_551,552,JS-E-013,Kaggle,JavaScript Developer
+job_552,553,JS-E-014,Kaggle,JavaScript Developer
+job_553,554,JS-E-015,Kaggle,JavaScript Developer
+job_554,555,JS-E-016,Kaggle,JavaScript Developer
+job_555,556,JS-E-017,Kaggle,JavaScript Developer
+job_556,557,JS-E-018,Kaggle,JavaScript Developer
+job_557,558,JS-E-019,Kaggle,JavaScript Developer
+job_558,559,JS-E-020,Kaggle,JavaScript Developer
+job_559,560,JD-JAVA-001,Kaggle,Java Developer
+job_560,561,JD-JAVA-002,Kaggle,Java Developer
+job_561,562,JD-JAVA-003,Kaggle,Java Developer
+job_562,563,JD-JAVA-004,Kaggle,Java Developer
+job_563,564,JD-JAVA-005,Kaggle,Java Developer
+job_564,565,JD-JAVA-006,Kaggle,Java Developer
+job_565,566,JD-JAVA-007,Kaggle,Java Developer
+job_566,567,JD-JAVA-008,Kaggle,Java Developer
+job_567,568,JD-JAVA-009,Kaggle,Java Developer
+job_568,569,JD-JAVA-010,Kaggle,Java Developer
+job_569,570,JD-JAVA-011,Kaggle,Java Developer
+job_570,571,JD-JAVA-012,Kaggle,Java Developer
+job_571,572,JD-JAVA-013,Kaggle,Java Developer
+job_572,573,JD-JAVA-014,Kaggle,Java Developer
+job_573,574,JD-JAVA-015,Kaggle,Java Developer
+job_574,575,JD-JAVA-016,Kaggle,Java Developer
+job_575,576,JD-JAVA-017,Kaggle,Java Developer
+job_576,577,JD-JAVA-018,Kaggle,Java Developer
+job_577,578,JD-JAVA-019,Kaggle,Java Developer
+job_578,579,JD-JAVA-020,Kaggle,Java Developer
+job_579,580,MKT-F-001,Kaggle,Marketing Specialist
+job_580,581,MKT-F-002,Kaggle,Marketing Specialist
+job_581,582,MKT-F-003,Kaggle,Marketing Specialist
+job_582,583,MKT-F-004,Kaggle,Marketing Specialist
+job_583,584,MKT-F-005,Kaggle,Marketing Specialist
+job_584,585,MKT-E-006,Kaggle,Marketing Specialist
+job_585,586,MKT-E-007,Kaggle,Marketing Specialist
+job_586,587,MKT-E-008,Kaggle,Marketing Specialist
+job_587,588,MKT-E-009,Kaggle,Marketing Specialist
+job_588,589,MKT-E-010,Kaggle,Marketing Specialist
+job_589,590,MKT-E-011,Kaggle,Marketing Specialist
+job_590,591,MKT-E-012,Kaggle,Marketing Specialist
+job_591,592,MKT-E-013,Kaggle,Marketing Specialist
+job_592,593,MKT-E-014,Kaggle,Marketing Specialist
+job_593,594,MKT-E-015,Kaggle,Marketing Specialist
+job_594,595,MKT-E-016,Kaggle,Marketing Specialist
+job_595,596,MKT-E-017,Kaggle,Marketing Specialist
+job_596,597,MKT-E-018,Kaggle,Marketing Specialist
+job_597,598,MKT-E-019,Kaggle,Marketing Specialist
+job_598,599,MKT-E-020,Kaggle,Marketing Specialist
+job_599,600,MRA-101,Kaggle,Market Research Analyst
+job_600,601,MRA-102,Kaggle,Market Research Analyst
+job_601,602,MRA-103,Kaggle,Market Research Analyst
+job_602,603,MRA-104,Kaggle,Market Research Analyst
+job_603,604,MRA-105,Kaggle,Market Research Analyst
+job_604,605,MRA-106,Kaggle,Market Research Analyst
+job_605,606,MRA-107,Kaggle,Market Research Analyst
+job_606,607,MRA-108,Kaggle,Market Research Analyst
+job_607,608,MRA-109,Kaggle,Market Research Analyst
+job_608,609,MRA-110,Kaggle,Market Research Analyst
+job_609,610,MRA-111,Kaggle,Market Research Analyst
+job_610,611,MRA-112,Kaggle,Market Research Analyst
+job_611,612,MRA-113,Kaggle,Market Research Analyst
+job_612,613,MRA-114,Kaggle,Market Research Analyst
+job_613,614,MRA-115,Kaggle,Market Research Analyst
+job_614,615,MRA-116,Kaggle,Market Research Analyst
+job_615,616,MRA-117,Kaggle,Market Research Analyst
+job_616,617,MRA-118,Kaggle,Market Research Analyst
+job_617,618,MRA-119,Kaggle,Market Research Analyst
+job_618,619,MRA-120,Kaggle,Market Research Analyst
+job_619,620,ML-F1,Kaggle,Machine Learning Engineer - Fresher
+job_620,621,ML-F2,Kaggle,Junior Machine Learning Engineer
+job_621,622,ML-F3,Kaggle,ML Engineer Intern
+job_622,623,ML-F4,Kaggle,Fresher ML Engineer
+job_623,624,ML-F5,Kaggle,Entry-Level ML Engineer
+job_624,625,ML-F6,Kaggle,ML Engineer Trainee
+job_625,626,ML-E1,Kaggle,Machine Learning Engineer - Experienced
+job_626,627,ML-S1,Kaggle,Senior Machine Learning Engineer
+job_627,628,ML-S2,Kaggle,Lead Machine Learning Engineer
+job_628,629,ML-S3,Kaggle,Principal Machine Learning Engineer
+job_629,630,ML-S4,Kaggle,Senior ML Infrastructure Engineer
+job_630,631,ML-S5,Kaggle,Lead ML/AI Engineer
+job_631,632,NE001,Kaggle,Junior Network Engineer
+job_632,633,NE002,Kaggle,Network Support Engineer
+job_633,634,NE003,Kaggle,Associate Network Engineer
+job_634,635,NE004,Kaggle,Trainee Network Engineer
+job_635,636,NE005,Kaggle,Network Operations Center (NOC) Engineer
+job_636,637,NE006,Kaggle,Junior Security & Network Engineer
+job_637,638,NE007,Kaggle,Graduate Network Engineer
+job_638,639,NE008,Kaggle,Entry-Level Network Analyst
+job_639,640,NE009,Kaggle,Network Intern
+job_640,641,NE010,Kaggle,IT Support - Networking Focus
+job_641,642,NE011,Kaggle,Network Engineer
+job_642,643,NE012,Kaggle,Senior Network Engineer
+job_643,644,NE013,Kaggle,Network Security Engineer
+job_644,645,NE014,Kaggle,Cloud Network Engineer
+job_645,646,NE015,Kaggle,Lead Network Engineer
+job_646,647,NE016,Kaggle,Infrastructure Network Engineer
+job_647,648,NE017,Kaggle,Network Automation Engineer
+job_648,649,NE018,Kaggle,Enterprise Network Engineer
+job_649,650,NE019,Kaggle,Principal Network Engineer
+job_650,651,NE020,Kaggle,Telecom & Network Engineer
+job_651,652,OM-101,Kaggle,Operations Manager
+job_652,653,OM-102,Kaggle,Operations Manager
+job_653,654,OM-103,Kaggle,Operations Manager
+job_654,655,OM-104,Kaggle,Operations Manager
+job_655,656,OM-105,Kaggle,Operations Manager
+job_656,657,OM-106,Kaggle,Operations Manager
+job_657,658,OM-107,Kaggle,Operations Manager
+job_658,659,OM-108,Kaggle,Operations Manager
+job_659,660,OM-109,Kaggle,Operations Manager
+job_660,661,OM-110,Kaggle,Operations Manager
+job_661,662,OM-111,Kaggle,Operations Manager
+job_662,663,OM-112,Kaggle,Operations Manager
+job_663,664,OM-113,Kaggle,Operations Manager
+job_664,665,OM-114,Kaggle,Operations Manager
+job_665,666,OM-115,Kaggle,Operations Manager
+job_666,667,OM-116,Kaggle,Operations Manager
+job_667,668,OM-117,Kaggle,Operations Manager
+job_668,669,OM-118,Kaggle,Operations Manager
+job_669,670,OM-119,Kaggle,Operations Manager
+job_670,671,OM-120,Kaggle,Operations Manager
+job_671,672,PD-F-001,Kaggle,Product Designer
+job_672,673,PD-F-002,Kaggle,Product Designer
+job_673,674,PD-F-003,Kaggle,Product Designer
+job_674,675,PD-F-004,Kaggle,Product Designer
+job_675,676,PD-F-005,Kaggle,Product Designer
+job_676,677,PD-F-006,Kaggle,Product Designer
+job_677,678,PD-F-007,Kaggle,Product Designer
+job_678,679,PD-F-008,Kaggle,Product Designer
+job_679,680,PD-F-009,Kaggle,Product Designer
+job_680,681,PD-F-010,Kaggle,Product Designer
+job_681,682,PD-E-011,Kaggle,Product Designer
+job_682,683,PD-E-012,Kaggle,Product Designer
+job_683,684,PD-E-013,Kaggle,Product Designer
+job_684,685,PD-E-014,Kaggle,Product Designer
+job_685,686,PD-E-015,Kaggle,Product Designer
+job_686,687,PD-E-016,Kaggle,Product Designer
+job_687,688,PD-E-017,Kaggle,Product Designer
+job_688,689,PD-E-018,Kaggle,Product Designer
+job_689,690,PD-E-019,Kaggle,Product Designer
+job_690,691,PD-E-020,Kaggle,Product Designer
+job_691,692,PM-F-001,Kaggle,Product Manager
+job_692,693,PM-F-002,Kaggle,Product Manager
+job_693,694,PM-F-003,Kaggle,Product Manager
+job_694,695,PM-F-004,Kaggle,Product Manager
+job_695,696,PM-F-005,Kaggle,Product Manager
+job_696,697,PM-E-006,Kaggle,Product Manager
+job_697,698,PM-E-007,Kaggle,Product Manager
+job_698,699,PM-E-008,Kaggle,Product Manager
+job_699,700,PM-E-009,Kaggle,Product Manager
+job_700,701,PM-E-010,Kaggle,Product Manager
+job_701,702,PM-E-011,Kaggle,Product Manager
+job_702,703,PM-E-012,Kaggle,Product Manager
+job_703,704,PM-E-013,Kaggle,Product Manager
+job_704,705,PM-E-014,Kaggle,Product Manager
+job_705,706,PM-E-015,Kaggle,Product Manager
+job_706,707,PM-E-016,Kaggle,Product Manager
+job_707,708,PM-E-017,Kaggle,Product Manager
+job_708,709,PM-E-018,Kaggle,Product Manager
+job_709,710,PM-E-019,Kaggle,Product Manager
+job_710,711,PM-E-020,Kaggle,Product Manager
+job_711,712,PMGR-F-001,Kaggle,Project Manager
+job_712,713,PMGR-F-002,Kaggle,Project Manager
+job_713,714,PMGR-F-003,Kaggle,Project Manager
+job_714,715,PMGR-F-004,Kaggle,Project Manager
+job_715,716,PMGR-F-005,Kaggle,Project Manager
+job_716,717,PMGR-E-006,Kaggle,Project Manager
+job_717,718,PMGR-E-007,Kaggle,Project Manager
+job_718,719,PMGR-E-008,Kaggle,Project Manager
+job_719,720,PMGR-E-009,Kaggle,Project Manager
+job_720,721,PMGR-E-010,Kaggle,Project Manager
+job_721,722,PMGR-E-011,Kaggle,Project Manager
+job_722,723,PMGR-E-012,Kaggle,Project Manager
+job_723,724,PMGR-E-013,Kaggle,Project Manager
+job_724,725,PMGR-E-014,Kaggle,Project Manager
+job_725,726,PMGR-E-015,Kaggle,Project Manager
+job_726,727,PMGR-E-016,Kaggle,Project Manager
+job_727,728,PMGR-E-017,Kaggle,Project Manager
+job_728,729,PMGR-E-018,Kaggle,Project Manager
+job_729,730,PMGR-E-019,Kaggle,Project Manager
+job_730,731,PMGR-E-020,Kaggle,Project Manager
+job_731,732,PY-F-001,Kaggle,Python Developer
+job_732,733,PY-F-002,Kaggle,Python Developer
+job_733,734,PY-F-003,Kaggle,Python Developer
+job_734,735,PY-F-004,Kaggle,Python Developer
+job_735,736,PY-F-005,Kaggle,Python Developer
+job_736,737,PY-F-006,Kaggle,Python Developer
+job_737,738,PY-F-007,Kaggle,Python Developer
+job_738,739,PY-F-008,Kaggle,Python Developer
+job_739,740,PY-F-009,Kaggle,Python Developer
+job_740,741,PY-F-010,Kaggle,Python Developer
+job_741,742,PY-E-011,Kaggle,Python Developer
+job_742,743,PY-E-012,Kaggle,Python Developer
+job_743,744,PY-E-013,Kaggle,Python Developer
+job_744,745,PY-E-014,Kaggle,Python Developer
+job_745,746,PY-E-015,Kaggle,Python Developer
+job_746,747,PY-E-016,Kaggle,Python Developer
+job_747,748,PY-E-017,Kaggle,Python Developer
+job_748,749,PY-E-018,Kaggle,Python Developer
+job_749,750,PY-E-019,Kaggle,Python Developer
+job_750,751,PY-E-020,Kaggle,Python Developer
+job_751,752,QA001,Kaggle,QA Engineer - Fresher
+job_752,753,QA002,Kaggle,QA Engineer - Fresher
+job_753,754,QA003,Kaggle,QA Engineer - Fresher
+job_754,755,QA004,Kaggle,QA Engineer - Fresher
+job_755,756,QA005,Kaggle,QA Engineer - Fresher
+job_756,757,QA006,Kaggle,QA Engineer - Fresher
+job_757,758,QA007,Kaggle,QA Engineer - Fresher
+job_758,759,QA008,Kaggle,QA Engineer - Fresher
+job_759,760,QA009,Kaggle,QA Engineer - Fresher
+job_760,761,QA010,Kaggle,QA Engineer - Fresher
+job_761,762,QA011,Kaggle,QA Engineer - Experienced
+job_762,763,QA012,Kaggle,QA Engineer - Experienced
+job_763,764,QA013,Kaggle,QA Engineer - Experienced
+job_764,765,QA014,Kaggle,QA Engineer - Experienced
+job_765,766,QA015,Kaggle,QA Engineer - Experienced
+job_766,767,QA016,Kaggle,QA Engineer - Experienced
+job_767,768,QA017,Kaggle,QA Engineer - Experienced
+job_768,769,QA018,Kaggle,QA Engineer - Experienced
+job_769,770,QA019,Kaggle,QA Engineer - Experienced
+job_770,771,QA020,Kaggle,QA Engineer - Experienced
+job_771,772,RE-F-001,Kaggle,Robotics Engineer
+job_772,773,RE-F-002,Kaggle,Robotics Engineer
+job_773,774,RE-F-003,Kaggle,Robotics Engineer
+job_774,775,RE-F-004,Kaggle,Robotics Engineer
+job_775,776,RE-F-005,Kaggle,Robotics Engineer
+job_776,777,RE-E-006,Kaggle,Robotics Engineer
+job_777,778,RE-E-007,Kaggle,Robotics Engineer
+job_778,779,RE-E-008,Kaggle,Robotics Engineer
+job_779,780,RE-E-009,Kaggle,Robotics Engineer
+job_780,781,RE-E-010,Kaggle,Robotics Engineer
+job_781,782,RE-E-011,Kaggle,Robotics Engineer
+job_782,783,RE-E-012,Kaggle,Robotics Engineer
+job_783,784,RE-E-013,Kaggle,Robotics Engineer
+job_784,785,RE-E-014,Kaggle,Robotics Engineer
+job_785,786,RE-E-015,Kaggle,Robotics Engineer
+job_786,787,RE-E-016,Kaggle,Robotics Engineer
+job_787,788,RE-E-017,Kaggle,Robotics Engineer
+job_788,789,RE-E-018,Kaggle,Robotics Engineer
+job_789,790,RE-E-019,Kaggle,Robotics Engineer
+job_790,791,RE-E-020,Kaggle,Robotics Engineer
+job_791,792,SE-101,Kaggle,Sales Executive
+job_792,793,SE-102,Kaggle,Sales Executive
+job_793,794,SE-103,Kaggle,Sales Executive
+job_794,795,SE-104,Kaggle,Sales Executive
+job_795,796,SE-105,Kaggle,Sales Executive
+job_796,797,SE-106,Kaggle,Sales Executive
+job_797,798,SE-107,Kaggle,Sales Executive
+job_798,799,SE-108,Kaggle,Sales Executive
+job_799,800,SE-109,Kaggle,Sales Executive
+job_800,801,SE-110,Kaggle,Sales Executive
+job_801,802,SE-111,Kaggle,Sales Executive
+job_802,803,SE-112,Kaggle,Sales Executive
+job_803,804,SE-113,Kaggle,Sales Executive
+job_804,805,SE-114,Kaggle,Sales Executive
+job_805,806,SE-115,Kaggle,Sales Executive
+job_806,807,SE-116,Kaggle,Sales Executive
+job_807,808,SE-117,Kaggle,Sales Executive
+job_808,809,SE-118,Kaggle,Sales Executive
+job_809,810,SE-119,Kaggle,Sales Executive
+job_810,811,SE-120,Kaggle,Sales Executive
+job_811,812,SEO-001,Kaggle,SEO Specialist
+job_812,813,SEO-002,Kaggle,SEO Specialist
+job_813,814,SEO-003,Kaggle,SEO Specialist
+job_814,815,SEO-004,Kaggle,SEO Specialist
+job_815,816,SEO-005,Kaggle,SEO Specialist
+job_816,817,SEO-006,Kaggle,SEO Specialist
+job_817,818,SEO-007,Kaggle,SEO Specialist
+job_818,819,SEO-008,Kaggle,SEO Specialist
+job_819,820,SEO-009,Kaggle,SEO Specialist
+job_820,821,SEO-010,Kaggle,SEO Specialist
+job_821,822,SEO-011,Kaggle,SEO Specialist
+job_822,823,SEO-012,Kaggle,SEO Specialist
+job_823,824,SEO-013,Kaggle,SEO Specialist
+job_824,825,SEO-014,Kaggle,SEO Specialist
+job_825,826,SEO-015,Kaggle,SEO Specialist
+job_826,827,SEO-016,Kaggle,SEO Specialist
+job_827,828,SEO-017,Kaggle,SEO Specialist
+job_828,829,SEO-018,Kaggle,SEO Specialist
+job_829,830,SEO-019,Kaggle,SEO Specialist
+job_830,831,SEO-020,Kaggle,SEO Specialist
+job_831,832,SRE-F-001,Kaggle,Site Reliability Engineer
+job_832,833,SRE-F-002,Kaggle,Site Reliability Engineer
+job_833,834,SRE-F-003,Kaggle,Site Reliability Engineer
+job_834,835,SRE-F-004,Kaggle,Site Reliability Engineer
+job_835,836,SRE-F-005,Kaggle,Site Reliability Engineer
+job_836,837,SRE-E-006,Kaggle,Site Reliability Engineer
+job_837,838,SRE-E-007,Kaggle,Site Reliability Engineer
+job_838,839,SRE-E-008,Kaggle,Site Reliability Engineer
+job_839,840,SRE-E-009,Kaggle,Site Reliability Engineer
+job_840,841,SRE-E-010,Kaggle,Site Reliability Engineer
+job_841,842,SRE-E-011,Kaggle,Site Reliability Engineer
+job_842,843,SRE-E-012,Kaggle,Site Reliability Engineer
+job_843,844,SRE-E-013,Kaggle,Site Reliability Engineer
+job_844,845,SRE-E-014,Kaggle,Site Reliability Engineer
+job_845,846,SRE-E-015,Kaggle,Site Reliability Engineer
+job_846,847,SRE-E-016,Kaggle,Site Reliability Engineer
+job_847,848,SRE-E-017,Kaggle,Site Reliability Engineer
+job_848,849,SRE-E-018,Kaggle,Site Reliability Engineer
+job_849,850,SRE-E-019,Kaggle,Site Reliability Engineer
+job_850,851,SRE-E-020,Kaggle,Site Reliability Engineer
+job_851,852,SD001,Kaggle,Software Developer - Entry Level
+job_852,853,SD002,Kaggle,Software Developer - Entry Level
+job_853,854,SD003,Kaggle,Software Developer - Entry Level
+job_854,855,SD004,Kaggle,Software Developer - Entry Level
+job_855,856,SD005,Kaggle,Software Developer - Entry Level
+job_856,857,SD006,Kaggle,Software Developer - Entry Level
+job_857,858,SD007,Kaggle,Software Developer - Entry Level
+job_858,859,SD008,Kaggle,Software Developer - Entry Level
+job_859,860,SD009,Kaggle,Software Developer - Entry Level
+job_860,861,SD010,Kaggle,Software Developer - Experienced
+job_861,862,SD011,Kaggle,Software Developer - Experienced
+job_862,863,SD012,Kaggle,Software Developer - Experienced
+job_863,864,SD013,Kaggle,Software Developer - Experienced
+job_864,865,SD014,Kaggle,Software Developer - Experienced
+job_865,866,SD015,Kaggle,Software Developer - Experienced
+job_866,867,SD016,Kaggle,Software Developer - Experienced
+job_867,868,SD017,Kaggle,Software Developer - Experienced
+job_868,869,SD018,Kaggle,Software Developer - Experienced
+job_869,870,SD019,Kaggle,Software Developer - Experienced
+job_870,871,SD020,Kaggle,Software Developer - Experienced
+job_871,872,SE-F1,Kaggle,Software Engineer - Entry Level
+job_872,873,SE-F2,Kaggle,Software Engineer - Entry Level
+job_873,874,SE-F3,Kaggle,Software Engineer - Entry Level
+job_874,875,SE-F4,Kaggle,Software Engineer - Entry Level
+job_875,876,SE-F5,Kaggle,Software Engineer - Entry Level
+job_876,877,SE-F6,Kaggle,Software Engineer - Entry Level
+job_877,878,SE-F7,Kaggle,Software Engineer - Entry Level
+job_878,879,SE-F8,Kaggle,Software Engineer - Entry Level
+job_879,880,SE-F9,Kaggle,Software Engineer - Entry Level
+job_880,881,SE-F10,Kaggle,Software Engineer - Entry Level
+job_881,882,SE-E11,Kaggle,Software Engineer - Experienced
+job_882,883,SE-E12,Kaggle,Software Engineer - Experienced
+job_883,884,SE-E13,Kaggle,Software Engineer - Experienced
+job_884,885,SE-E14,Kaggle,Software Engineer - Experienced
+job_885,886,SE-E15,Kaggle,Software Engineer - Experienced
+job_886,887,SE-E16,Kaggle,Software Engineer - Experienced
+job_887,888,SE-E17,Kaggle,Software Engineer - Experienced
+job_888,889,SE-E18,Kaggle,Software Engineer - Experienced
+job_889,890,SE-E19,Kaggle,Software Engineer - Experienced
+job_890,891,SE-E20,Kaggle,Software Engineer - Experienced
+job_891,892,SDET-F-001,Kaggle,Software Tester (SDET)
+job_892,893,SDET-F-002,Kaggle,Software Tester (SDET)
+job_893,894,SDET-F-003,Kaggle,Software Tester (SDET)
+job_894,895,SDET-F-004,Kaggle,Software Tester (SDET)
+job_895,896,SDET-F-005,Kaggle,Software Tester (SDET)
+job_896,897,SDET-E-006,Kaggle,Software Tester (SDET)
+job_897,898,SDET-E-007,Kaggle,Software Tester (SDET)
+job_898,899,SDET-E-008,Kaggle,Software Tester (SDET)
+job_899,900,SDET-E-009,Kaggle,Software Tester (SDET)
+job_900,901,SDET-E-010,Kaggle,Software Tester (SDET)
+job_901,902,SDET-F-011,Kaggle,Software Tester (SDET)
+job_902,903,SDET-F-012,Kaggle,Software Tester (SDET)
+job_903,904,SDET-F-013,Kaggle,Software Tester (SDET)
+job_904,905,SDET-F-014,Kaggle,Software Tester (SDET)
+job_905,906,SDET-F-015,Kaggle,Software Tester (SDET)
+job_906,907,SDET-E-016,Kaggle,Software Tester (SDET)
+job_907,908,SDET-E-017,Kaggle,Software Tester (SDET)
+job_908,909,SDET-E-018,Kaggle,Software Tester (SDET)
+job_909,910,SDET-E-019,Kaggle,Software Tester (SDET)
+job_910,911,SDET-E-020,Kaggle,Software Tester (SDET)
+job_911,912,SA-F-001,Kaggle,Solutions Architect
+job_912,913,SA-F-002,Kaggle,Solutions Architect
+job_913,914,SA-F-003,Kaggle,Solutions Architect
+job_914,915,SA-F-004,Kaggle,Solutions Architect
+job_915,916,SA-F-005,Kaggle,Solutions Architect
+job_916,917,SA-F-006,Kaggle,Solutions Architect
+job_917,918,SA-F-007,Kaggle,Solutions Architect
+job_918,919,SA-F-008,Kaggle,Solutions Architect
+job_919,920,SA-F-009,Kaggle,Solutions Architect
+job_920,921,SA-F-010,Kaggle,Solutions Architect
+job_921,922,SA-E-011,Kaggle,Solutions Architect
+job_922,923,SA-E-012,Kaggle,Solutions Architect
+job_923,924,SA-E-013,Kaggle,Solutions Architect
+job_924,925,SA-E-014,Kaggle,Solutions Architect
+job_925,926,SA-E-015,Kaggle,Solutions Architect
+job_926,927,SA-E-016,Kaggle,Solutions Architect
+job_927,928,SA-E-017,Kaggle,Solutions Architect
+job_928,929,SA-E-018,Kaggle,Solutions Architect
+job_929,930,SA-E-019,Kaggle,Solutions Architect
+job_930,931,SA-E-020,Kaggle,Solutions Architect
+job_931,932,SE001,Kaggle,System Engineer
+job_932,933,SE002,Kaggle,Junior System Engineer
+job_933,934,SE003,Kaggle,System Engineer Trainee
+job_934,935,SE004,Kaggle,Associate System Engineer
+job_935,936,SE005,Kaggle,System Engineer - Entry Level
+job_936,937,SE006,Kaggle,System Engineer
+job_937,938,SE007,Kaggle,System Engineer - Cloud Focus
+job_938,939,SE008,Kaggle,Senior System Engineer
+job_939,940,SE009,Kaggle,System Engineer - Automation Specialist
+job_940,941,SE010,Kaggle,System Engineer - Security
+job_941,942,SE011,Kaggle,System Engineer - Virtualization
+job_942,943,SE012,Kaggle,System Engineer - Monitoring
+job_943,944,SE013,Kaggle,System Engineer
+job_944,945,SE014,Kaggle,System Engineer - DevOps Integration
+job_945,946,SE015,Kaggle,System Engineer
+job_946,947,SE016,Kaggle,Junior System Engineer
+job_947,948,SE017,Kaggle,System Engineer Intern
+job_948,949,SE018,Kaggle,System Engineer - Cloud & Automation
+job_949,950,SE019,Kaggle,System Engineer
+job_950,951,SE020,Kaggle,Lead System Engineer
+job_951,952,TW-101,Kaggle,Technical Writer
+job_952,953,TW-102,Kaggle,Technical Writer
+job_953,954,TW-103,Kaggle,Technical Writer
+job_954,955,TW-104,Kaggle,Technical Writer
+job_955,956,TW-105,Kaggle,Technical Writer
+job_956,957,TW-106,Kaggle,Technical Writer
+job_957,958,TW-107,Kaggle,Technical Writer
+job_958,959,TW-108,Kaggle,Technical Writer
+job_959,960,TW-109,Kaggle,Technical Writer
+job_960,961,TW-110,Kaggle,Technical Writer
+job_961,962,TW-111,Kaggle,Technical Writer
+job_962,963,TW-112,Kaggle,Technical Writer
+job_963,964,TW-113,Kaggle,Technical Writer
+job_964,965,TW-114,Kaggle,Technical Writer
+job_965,966,TW-115,Kaggle,Technical Writer
+job_966,967,TW-116,Kaggle,Technical Writer
+job_967,968,TW-117,Kaggle,Technical Writer
+job_968,969,TW-118,Kaggle,Technical Writer
+job_969,970,TW-119,Kaggle,Technical Writer
+job_970,971,TW-120,Kaggle,Technical Writer
+job_971,972,TA001,Kaggle,Test Automation Engineer - Fresher
+job_972,973,TA002,Kaggle,Test Automation Engineer - Fresher
+job_973,974,TA003,Kaggle,Test Automation Engineer - Fresher
+job_974,975,TA004,Kaggle,Test Automation Engineer - Fresher
+job_975,976,TA005,Kaggle,Test Automation Engineer - Fresher
+job_976,977,TA006,Kaggle,Test Automation Engineer - Fresher
+job_977,978,TA007,Kaggle,Test Automation Engineer - Fresher
+job_978,979,TA008,Kaggle,Test Automation Engineer - Fresher
+job_979,980,TA009,Kaggle,Test Automation Engineer - Fresher
+job_980,981,TA010,Kaggle,Test Automation Engineer - Fresher
+job_981,982,TA011,Kaggle,Test Automation Engineer - Experienced
+job_982,983,TA012,Kaggle,Test Automation Engineer - Experienced
+job_983,984,TA013,Kaggle,Test Automation Engineer - Experienced
+job_984,985,TA014,Kaggle,Test Automation Engineer - Experienced
+job_985,986,TA015,Kaggle,Test Automation Engineer - Experienced
+job_986,987,TA016,Kaggle,Test Automation Engineer - Experienced
+job_987,988,TA017,Kaggle,Test Automation Engineer - Experienced
+job_988,989,UIF001,Kaggle,UI Designer
+job_989,990,UIF002,Kaggle,UI Designer
+job_990,991,UIF003,Kaggle,UI Designer
+job_991,992,UIF004,Kaggle,UI Designer
+job_992,993,UIF005,Kaggle,UI Designer
+job_993,994,UIF006,Kaggle,UI Designer
+job_994,995,UIF007,Kaggle,UI Designer
+job_995,996,UIF008,Kaggle,UI Designer
+job_996,997,UIF009,Kaggle,UI Designer
+job_997,998,UIF010,Kaggle,UI Designer
+job_998,999,UIE011,Kaggle,UI Designer
+job_999,1000,UIE012,Kaggle,UI Designer
+job_UIE013,1001,UIE013,Kaggle,UI Designer
+job_UIE014,1002,UIE014,Kaggle,UI Designer
+job_UIE015,1003,UIE015,Kaggle,UI Designer
+job_UIE016,1004,UIE016,Kaggle,UI Designer
+job_UIE017,1005,UIE017,Kaggle,UI Designer
+job_UIE018,1006,UIE018,Kaggle,UI Designer
+job_UIE019,1007,UIE019,Kaggle,UI Designer
+job_UIE020,1008,UIE020,Kaggle,UI Designer
+job_UXF001,1009,UXF001,Kaggle,UX Designer
+job_UXF002,1010,UXF002,Kaggle,Junior UX Designer
+job_UXF003,1011,UXF003,Kaggle,Associate UX Designer
+job_UXF004,1012,UXF004,Kaggle,Trainee UX Designer
+job_UXF005,1013,UXF005,Kaggle,UX Intern
+job_UXF006,1014,UXF006,Kaggle,Junior Interaction Designer
+job_UXF007,1015,UXF007,Kaggle,Junior UX Analyst
+job_UXF008,1016,UXF008,Kaggle,UX Apprentice
+job_UXF009,1017,UXF009,Kaggle,UX Trainee Designer
+job_UXF010,1018,UXF010,Kaggle,UX Design Intern
+job_UXE011,1019,UXE011,Kaggle,Senior UX Designer
+job_UXE012,1020,UXE012,Kaggle,Lead UX Designer
+job_UXE013,1021,UXE013,Kaggle,Principal UX Designer
+job_UXE014,1022,UXE014,Kaggle,UX Architect
+job_UXE015,1023,UXE015,Kaggle,UX Manager
+job_UXE016,1024,UXE016,Kaggle,Senior Interaction Designer
+job_UXE017,1025,UXE017,Kaggle,UX Strategist
+job_UXE018,1026,UXE018,Kaggle,UX Consultant
+job_UXE019,1027,UXE019,Kaggle,Staff UX Designer
+job_UXE020,1028,UXE020,Kaggle,UX Design Lead
+job_VC-F-001,1029,VC-F-001,Kaggle,Vibe Coder
+job_VC-F-002,1030,VC-F-002,Kaggle,Vibe Coder
+job_VC-F-003,1031,VC-F-003,Kaggle,Vibe Coder
+job_VC-F-004,1032,VC-F-004,Kaggle,Vibe Coder
+job_VC-F-005,1033,VC-F-005,Kaggle,Vibe Coder
+job_VC-M-006,1034,VC-M-006,Kaggle,Vibe Coder
+job_VC-M-007,1035,VC-M-007,Kaggle,Vibe Coder
+job_VC-M-008,1036,VC-M-008,Kaggle,Vibe Coder
+job_VC-M-009,1037,VC-M-009,Kaggle,Vibe Coder
+job_VC-M-010,1038,VC-M-010,Kaggle,Vibe Coder
+job_VC-S-011,1039,VC-S-011,Kaggle,Vibe Coder
+job_VC-S-012,1040,VC-S-012,Kaggle,Vibe Coder
+job_VC-S-013,1041,VC-S-013,Kaggle,Vibe Coder
+job_VC-L-014,1042,VC-L-014,Kaggle,Vibe Coder
+job_VC-L-015,1043,VC-L-015,Kaggle,Vibe Coder
+job_VC-L-016,1044,VC-L-016,Kaggle,Vibe Coder
+job_VC-L-017,1045,VC-L-017,Kaggle,Vibe Coder
+job_VC-L-018,1046,VC-L-018,Kaggle,Vibe Coder
+job_VC-L-019,1047,VC-L-019,Kaggle,Vibe Coder
+job_VC-L-020,1048,VC-L-020,Kaggle,Vibe Coder
+job_WEB-F-001,1049,WEB-F-001,Kaggle,Web Developer
+job_WEB-F-002,1050,WEB-F-002,Kaggle,Web Developer
+job_WEB-F-003,1051,WEB-F-003,Kaggle,Web Developer
+job_WEB-F-004,1052,WEB-F-004,Kaggle,Web Developer
+job_WEB-F-005,1053,WEB-F-005,Kaggle,Web Developer
+job_WEB-F-006,1054,WEB-F-006,Kaggle,Web Developer
+job_WEB-F-007,1055,WEB-F-007,Kaggle,Web Developer
+job_WEB-F-008,1056,WEB-F-008,Kaggle,Web Developer
+job_WEB-F-009,1057,WEB-F-009,Kaggle,Web Developer
+job_WEB-F-010,1058,WEB-F-010,Kaggle,Web Developer
+job_WEB-E-011,1059,WEB-E-011,Kaggle,Web Developer
+job_WEB-E-012,1060,WEB-E-012,Kaggle,Web Developer
+job_WEB-E-013,1061,WEB-E-013,Kaggle,Web Developer
+job_WEB-E-014,1062,WEB-E-014,Kaggle,Web Developer
+job_WEB-E-015,1063,WEB-E-015,Kaggle,Web Developer
+job_WEB-E-016,1064,WEB-E-016,Kaggle,Web Developer
+job_WEB-E-017,1065,WEB-E-017,Kaggle,Web Developer
+job_WEB-E-018,1066,WEB-E-018,Kaggle,Web Developer
+job_WEB-E-019,1067,WEB-E-019,Kaggle,Web Developer
+job_WEB-E-020,1068,WEB-E-020,Kaggle,Web Developer

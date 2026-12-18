@@ -1,0 +1,13 @@
+--- a/datasetrag.py
++++ b/datasetrag.py
+@@ -126,3 +126,8 @@ def normalize_text(text: str) -> str:
+     """Removes special characters and extra spaces for resilient skill matching."""
+-    return re.sub(r'[^a-zA-Z0-9\s]', '', text).lower()
++    return re.sub(r'[^a-zA-Z0-9]', '', text).lower()
+
+ def calculate_ats_score(resume_text: str, target_skills: list, job_description: str, projects_text: str = "", skills_dict: dict = None) -> dict:
+@@ -144,3 +149,3 @@ def calculate_ats_score(resume_text: str, target_skills: list, job_description:
+         # 2. Normalized Match (e.g., "express.js" matches "express js" or "expressjs")
+-        if skill_norm and skill_norm in full_text_normalized:
++        if skill_norm and (skill_norm in full_text_normalized or skill_norm.replace(" ", "") in full_text_normalized):
+             matched_skills.append(skill_clean)

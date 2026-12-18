@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSense | AI Career Intelligence</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <span>Hire<span class="red">Sense</span></span>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="fa-solid fa-border-all"></i>
+                Dashboard
+            </a>
+
+            <a href="#resume" class="nav-link" data-section="resume">
+                <i class="fa-regular fa-file-lines"></i>
+                Resume Analysis
+            </a>
+
+            <a href="#jobs" class="nav-link" data-section="jobs">
+                <i class="fa-solid fa-briefcase"></i>
+                Job Matches
+            </a>
+
+            <a href="#skills" class="nav-link" data-section="skills">
+                <i class="fa-solid fa-chart-simple"></i>
+                Skill Gap Analysis
+            </a>
+
+            <a href="#github" class="nav-link" data-section="github">
+                <i class="fa-brands fa-github"></i>
+                GitHub Analysis
+            </a>
+
+            <a href="#insights" class="nav-link" data-section="insights">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                AI Insights
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h4>Career Growth</h4>
+                <p>Build your profile and discover better opportunities.</p>
+                <button onclick="showToast('More features coming soon!')">
+                    Explore Features <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <a href="#settings" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <div class="user-profile">
+                <div class="avatar">KS</div>
+                <div>
+                    <strong>Krishna Sai</strong>
+                    <small>Candidate Account</small>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="top-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span class="breadcrumb">Workspace / <strong>Dashboard</strong></span>
+            </div>
+
+            <div class="top-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    AI System Active
+                </div>
+
+                <button class="notification-btn" onclick="showToast('No new notifications')">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="top-avatar">KS</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page-section" id="dashboard">
+
+            <div class="welcome-section reveal">
+                <div>
+                    <div class="eyebrow">
+                        <span class="live-dot"></span>
+                        AI CAREER INTELLIGENCE PLATFORM
+                    </div>
+
+                    <h1>Career Intelligence <span class="red">Dashboard.</span></h1>
+
+                    <p>Discover opportunities. Understand your potential. Build your future.</p>
+                </div>
+
+                <button class="primary-btn" onclick="navigateTo('resume')">
+                    <i class="fa-solid fa-plus"></i>
+                    New Analysis
+                </button>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid reveal">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Jobs Indexed</span>
+                        <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    </div>
+                    <h2>1,533</h2>
+                    <small class="positive"><i class="fa-solid fa-arrow-trend-up"></i> Job database</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Eligible Jobs</span>
+                        <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    </div>
+                    <h2>160</h2>
+                    <small class="positive">Based on profile matching</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>GitHub Skills</span>
+                        <div class="stat-icon"><i class="fa-brands fa-github"></i></div>
+                    </div>
+                    <h2>07</h2>
+                    <small class="positive">Skills detected</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Matching Opportunities</span>
+                        <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                    <h2>03</h2>
+                    <small class="positive">Top recommendations</small>
+                </div>
+
+            </div>
+
+            <!-- MAIN DASHBOARD GRID -->
+            <div class="dashboard-grid">
+
+                <!-- ATS SCORE -->
+                <div class="panel ats-panel reveal">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-tag">PROFILE PERFORMANCE</span>
+                            <h3>ATS Compatibility</h3>
+                        </div>
+                        <button class="icon-button" onclick="showToast('ATS score details')">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                    </div>
+
+                    <div class="ats-content">
+                        <div class="score-circle" style="--score:30">
+                            <div class="score-inner">
+                                <strong>30<span>%</span></strong>
+                                <small>Average Score</small>
+                            </div>
+                        </div>
+
+                        <div class="ats-description">
+                            <span class="warning-label">Needs Improvement</span>
+                            <h4>Your profile has growth potential.</h4>
+                            <p>Improve your resume structure and demonstrate more job-specific skills to increase compatibility.</p>
+                            <button class="text-btn" onclick="navigateTo('resume')">
+                                View Analysis <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="score-legend">
+                        <span><i class="legend-dot red-dot"></i> Current score</span>
+                        <span><i class="legend-dot grey-dot"></i> Remaining score</span>
+                    </div>
+                </div>
+
+                <!-- SKILL OVERVIEW -->
+                <div class="panel skills-panel reveal" id="skills">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-tag">TECHNICAL PROFILE</span>
+                            <h3>Detected Skills</h3>
+                        </div>
+                        <button class="text-btn" onclick="navigateTo('github')">View all</button>
+                    </div>
+
+                    <div class="skill-list">
+
+                        <div class="skill-item">
+                            <div><span>Python</span><strong>Detected</strong></div>
+                            <div class="progress-track"><div style="width:85%"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div><span>JavaScript</span><strong>Detected</strong></div>
+                            <div class="progress-track"><div style="width:75%"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div><span>HTML / CSS</span><strong>Detected</strong></div>
+                            <div class="progress-track"><div style="width:80%"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div><span>Flask</span><strong>Detected</strong></div>
+                            <div class="progress-track"><div style="width:65%"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div><span>ChromaDB</span><strong>Detected</strong></div>
+                            <div class="progress-track"><div style="width:55%"></div></div>
+                        </div>
+
+                    </div>
+
+                    <p class="panel-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Visual indicators are illustrative, not measured proficiency levels.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- JOB MATCHES -->
+            <div class="panel jobs-panel reveal" id="jobs">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-tag">AI-POWERED RECOMMENDATIONS</span>
+                        <h3>Top Job Matches</h3>
+                        <p>Opportunities ranked using hybrid job search.</p>
+                    </div>
+
+                    <button class="outline-btn" onclick="navigateTo('jobs')">
+                        Explore Jobs <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="job-list">
+
+                    <div class="job-card">
+                        <div class="company-icon red-company">K</div>
+                        <div class="job-details">
+                            <h4>Backend Developer - Entry Level</h4>
+                            <p>Kaggle Jobs · Fresher</p>
+                            <div class="job-tags">
+                                <span>Python</span><span>Flask</span><span>Java</span><span>SQL</span>
+                            </div>
+                        </div>
+                        <div class="job-score">
+                            <strong>100.0</strong>
+                            <small>Hybrid Score</small>
+                        </div>
+                        <button class="arrow-button" onclick="showToast('Job details coming soon')">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="company-icon dark-company">B</div>
+                        <div class="job-details">
+                            <h4>Backend Developer - Entry Level</h4>
+                            <p>Kaggle Jobs · Fresher</p>
+                            <div class="job-tags">
+                                <span>Python</span><span>Flask</span><span>Git</span><span>Docker</span>
+                            </div>
+                        </div>
+                        <div class="job-score">
+                            <strong>97.63</strong>
+                            <small>Hybrid Score</small>
+                        </div>
+                        <button class="arrow-button" onclick="showToast('Job details coming soon')">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="company-icon grey-company">S</div>
+                        <div class="job-details">
+                            <h4>Software Developer - Entry Level</h4>
+                            <p>Kaggle Jobs · Fresher</p>
+                            <div class="job-tags">
+                                <span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="job-score">
+                            <strong>79.21</strong>
+                            <small>Hybrid Score</small>
+                        </div>
+                        <button class="arrow-button" onclick="showToast('Job details coming soon')">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- AI INSIGHTS -->
+            <div class="panel insights-panel reveal" id="insights">
+                <div class="insight-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+
+                <div class="insight-content">
+                    <span class="section-tag">GEMINI AI CAREER ASSISTANT</span>
+                    <h3>Your next career move starts here.</h3>
+                    <p>
+                        Your profile demonstrates Python and Flask experience.
+                        Strengthen your backend portfolio by documenting your projects,
+                        demonstrating API development and highlighting relevant database skills.
+                    </p>
+                    <button class="primary-btn" onclick="navigateTo('resume')">
+                        Explore AI Analysis <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="insight-decoration">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RESUME SECTION -->
+        <section class="page-section hidden-section" id="resume">
+
+            <div class="page-heading">
+                <span class="section-tag">PROFILE EVALUATION</span>
+                <h1>Resume <span class="red">Analysis.</span></h1>
+                <p>Upload your resume and evaluate your compatibility with target jobs.</p>
+            </div>
+
+            <div class="panel upload-panel">
+                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3>Upload Your Resume</h3>
+                <p>Upload your PDF resume to begin AI-powered analysis.</p>
+
+                <label for="resumeFile" class="upload-area">
+                    <i class="fa-regular fa-file-pdf"></i>
+                    <strong>Choose a resume file</strong>
+                    <span>PDF format supported</span>
+                    <input type="file" id="resumeFile" accept=".pdf">
+                </label>
+
+                <p id="fileName" class="file-name">No file selected</p>
+
+                <button class="primary-btn" id="analyzeBtn">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Analyze Resume
+                </button>
+            </div>
+
+            <div class="panel">
+                <h3>Analysis Results</h3>
+                <p class="muted">Your resume analysis results will appear here after backend integration.</p>
+                <div id="analysisResult"></div>
+            </div>
+
+        </section>
+
+        <!-- JOBS SECTION -->
+        <section class="page-section hidden-section" id="jobs-page">
+            <div class="page-heading">
+                <span class="section-tag">OPPORTUNITY DISCOVERY</span>
+                <h1>Job <span class="red">Matches.</span></h1>
+                <p>Explore opportunities based on your skills and profile.</p>
+            </div>
+
+            <div class="panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="jobSearch" type="text" placeholder="Search job titles or skills...">
+                </div>
+                <div id="allJobs">
+                    <p class="muted">Your personalized job recommendations will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GITHUB SECTION -->
+        <section class="page-section hidden-section" id="github">
+            <div class="page-heading">
+                <span class="section-tag">CODE REPOSITORY INTELLIGENCE</span>
+                <h1>GitHub <span class="red">Analysis.</span></h1>
+                <p>Discover technical skills supported by your public code repositories.</p>
+            </div>
+
+            <div class="panel">
+                <div class="github-input">
+                    <i class="fa-brands fa-github"></i>
+                    <input id="githubUrl" type="url" placeholder="Enter your GitHub profile URL">
+                    <button class="primary-btn" id="githubAnalyze">Analyze Profile</button>
+                </div>
+                <div id="githubResult">
+                    <p class="muted">Connect your GitHub analysis backend to display repository evidence.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>©️ 2026 HireSense. AI-Powered Career Intelligence.</span>
+            <span>Built for smarter career decisions.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "bd243c1cd402d4dff6bbd5b81466c74c597bd5dd",
+    "indexed_at": "2026-10-06T15:20:05Z",
+    "project": "HIRESENSE",
+    "nodes": 57,
+    "edges": 139,
+    "original_size": 3801088,
+    "compressed_size": 112044,
+    "compression_level": 9
+}

@@ -1,0 +1,20 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	build_profile(build_profile)
+	retrieve_and_rank(retrieve_and_rank)
+	analyze_jobs(analyze_jobs)
+	output(output)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> build_profile;
+	analyze_jobs --> output;
+	build_profile --> retrieve_and_rank;
+	retrieve_and_rank --> analyze_jobs;
+	output --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
