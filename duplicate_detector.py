@@ -1,5 +1,6 @@
 
-import sqlite3
+from psycopg.rows import dict_row
+from project_paths import get_postgres_connection
 import re
 import hashlib
 import html
@@ -7,8 +8,6 @@ from datetime import datetime, timezone
 from itertools import combinations
 from sentence_transformers import SentenceTransformer, util
 import torch
-
-DB_PATH = "archive/jobs_database_step6_test.db"
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
@@ -158,94 +157,23 @@ def title_is_compatible(title1, title2):
 
 
 def load_jobs(connection):
-
-    cursor = connection.cursor()
-
-    cursor.execute("""
-        SELECT
-            JobID,
-            Title,
-            Skills,
-            Responsibilities,
-            Keywords,
-            Company,
-            Location,
-            ApplicationURL,
-            PostedDate
-        FROM job_descriptions
-        WHERE IsActive = 1
-        ORDER BY JobID
-    """)
-
-    columns = [column[0] for column in cursor.description]
-
-    return [
-        dict(zip(columns, row))
-        for row in cursor.fetchall()
-    ]
-
-
-
-def create_duplicate_table(connection):
-
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS duplicate_pairs (
-            PairID TEXT PRIMARY KEY,
-            JobID1 TEXT NOT NULL,
-            JobID2 TEXT NOT NULL,
-
-            CompanyScore REAL,
-            TitleScore REAL,
-            DescriptionScore REAL,
-            LocationScore REAL,
-            URLScore REAL,
-
-            TotalScore REAL,
-            DuplicateType TEXT,
-            Classification TEXT,
-            Warning TEXT,
-
-            ReviewStatus TEXT DEFAULT 'Pending',
-
-            DetectedAt TEXT DEFAULT CURRENT_TIMESTAMP,
-
-            UNIQUE(JobID1, JobID2)
-        )
-    """)
-
-    connection.commit()
-
-
-def ensure_detection_tracking(connection):
-
-    # Add LastSeenAt to an existing duplicate_pairs table.
-    cursor = connection.cursor()
-
-    cursor.execute("PRAGMA table_info(duplicate_pairs)")
-
-    columns = [
-        row[1] for row in cursor.fetchall()
-    ]
-
-    if "LastSeenAt" not in columns:
-        connection.execute("""
-            ALTER TABLE duplicate_pairs
-            ADD COLUMN LastSeenAt TEXT
+    with connection.cursor(row_factory=dict_row) as cursor:
+        cursor.execute("""
+            SELECT
+                "JobID",
+                "Title",
+                "Skills",
+                "Responsibilities",
+                "Keywords",
+                "Company",
+                "Location",
+                "ApplicationURL",
+                "PostedDate"
+            FROM job_descriptions
+            WHERE "IsActive" = 1
+            ORDER BY "JobID"
         """)
-    connection.execute("""
-        UPDATE duplicate_pairs
-        SET LastSeenAt = DetectedAt
-        WHERE LastSeenAt IS NULL
-        OR LastSeenAt = ''
-    """)
-
-    # Store the timestamp of the latest detection run.
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS detection_runs (
-            RunID INTEGER PRIMARY KEY CHECK (RunID = 1),
-            LastRunAt TEXT NOT NULL
-        )
-    """)
+        return cursor.fetchall()
 
 
 
@@ -268,11 +196,12 @@ def create_embeddings(jobs):
         # Tokenize the complete description without truncation.
         tokens = model.tokenizer(
             description,
-            add_special_tokens=False
+            add_special_tokens=False,
+            verbose=False
         )["input_ids"]
 
-        # Keep each chunk within the model's 256-token limit.
-        chunk_size = model.max_seq_length - 2
+        # Leave extra room for token changes during decoding and re-tokenization.
+        chunk_size = model.max_seq_length - 10
 
         chunks = [
             tokens[i:i + chunk_size]
@@ -668,7 +597,6 @@ def generate_pair_id(job_id1, job_id2):
 
 
 def save_pair(connection, job1, job2, result, run_timestamp):
-
     scores = result["scores"]
 
     job_id1, job_id2 = sorted([
@@ -680,34 +608,33 @@ def save_pair(connection, job1, job2, result, run_timestamp):
 
     connection.execute("""
         INSERT INTO duplicate_pairs (
-            PairID,
-            JobID1,
-            JobID2,
-            CompanyScore,
-            TitleScore,
-            DescriptionScore,
-            LocationScore,
-            URLScore,
-            TotalScore,
-            DuplicateType,
-            Classification,
-            Warning,
-            LastSeenAt
+            "PairID",
+            "JobID1",
+            "JobID2",
+            "CompanyScore",
+            "TitleScore",
+            "DescriptionScore",
+            "LocationScore",
+            "URLScore",
+            "TotalScore",
+            "DuplicateType",
+            "Classification",
+            "Warning",
+            "LastSeenAt"
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-
-        ON CONFLICT(JobID1, JobID2)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT ("JobID1", "JobID2")
         DO UPDATE SET
-            CompanyScore = excluded.CompanyScore,
-            TitleScore = excluded.TitleScore,
-            DescriptionScore = excluded.DescriptionScore,
-            LocationScore = excluded.LocationScore,
-            URLScore = excluded.URLScore,
-            TotalScore = excluded.TotalScore,
-            DuplicateType = excluded.DuplicateType,
-            Classification = excluded.Classification,
-            Warning = excluded.Warning,
-            LastSeenAt = excluded.LastSeenAt
+            "CompanyScore" = EXCLUDED."CompanyScore",
+            "TitleScore" = EXCLUDED."TitleScore",
+            "DescriptionScore" = EXCLUDED."DescriptionScore",
+            "LocationScore" = EXCLUDED."LocationScore",
+            "URLScore" = EXCLUDED."URLScore",
+            "TotalScore" = EXCLUDED."TotalScore",
+            "DuplicateType" = EXCLUDED."DuplicateType",
+            "Classification" = EXCLUDED."Classification",
+            "Warning" = EXCLUDED."Warning",
+            "LastSeenAt" = EXCLUDED."LastSeenAt"
     """, (
         pair_id,
         job_id1,
@@ -724,10 +651,11 @@ def save_pair(connection, job1, job2, result, run_timestamp):
         run_timestamp
     ))
 
+
+
 def detect_duplicates():
 
-    connection = sqlite3.connect(DB_PATH)
-    connection.row_factory = sqlite3.Row
+    connection = get_postgres_connection()
 
     try:
 
@@ -739,14 +667,11 @@ def detect_duplicates():
             timezone.utc
         ).strftime("%Y-%m-%d %H:%M:%S.%f")
 
-        create_duplicate_table(connection)
-        ensure_detection_tracking(connection)
-
         connection.execute("""
-            INSERT INTO detection_runs (RunID, LastRunAt)
-            VALUES (1, ?)
-            ON CONFLICT(RunID) DO UPDATE SET
-                LastRunAt = excluded.LastRunAt
+            INSERT INTO detection_runs ("RunID", "LastRunAt")
+            VALUES (1, %s)
+            ON CONFLICT ("RunID") DO UPDATE SET
+                "LastRunAt" = EXCLUDED."LastRunAt"
         """, (run_timestamp,))
 
         if len(jobs) < 2:

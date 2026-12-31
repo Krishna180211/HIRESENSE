@@ -4,3 +4,79 @@ node_modules/
 venv/
 __pycache__/
 .DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Databases and vector stores
+archive/
+*.db
+*.db-shm
+*.db-wal
+vector_db*/
+vector_db_full_sync_test/
+vector_db_pre_express_backup_*/
+
+# Personal files
+G_Yuva_Santhosh_Resume.pdf
+Profile.pdf
+
+# Backups
+backup_before_frontend_fix_*/
+week7_pre_integration_backup_*/
+*backup*.py
+*.backup
+
+# Temporary and generated files
+*.zip
+.codebase-memory/
+.vscode/
+resume_test_output.json
+tempCodeRunnerFile.py
+- not
+Untitled
+
+# Unnecessary development artifacts
+-not
+Untitled
+fix.patch
+github_ui_debug.txt
+job_id_mapping_audit.csv
+*.mmd
+*.png
+audit_*.py
+check_*.py
+compare_*.py
+inspect_*.py
+debug_*.py
+verify_*.py
+test_*.py
+*_before_*.py
+*_backup.py
+*_week*_backup.py
+badresume.py
+restoration_dry_run.py
+restore_original_kaggle_vectors.py
+rebuild_test_indexes.py
+
+# Runtime logs
+logs/
+*.log
+
+# PostgreSQL local configuration
+.env
+
+# Historical source backups
+*.before_*.py
+
+# Generated audit reports
+job_id_mapping_audit.csv

@@ -1,7 +1,8 @@
 
 import re
 import requests
-
+from job_type_utils import normalize_job_type
+from job_skill_extractor import extract_job_skills
 from datetime import datetime
 
 
@@ -48,7 +49,12 @@ def fetch_ashby_jobs(board="openai", query=None, max_results=100):
             or item.get("descriptionHtml")
             or ""
         )
+        cleaned_description = clean_html(description)
 
+        extracted_skills = extract_job_skills(
+            title=title,
+            description=cleaned_description
+        )
         location = item.get("location") or ""
         department = item.get("department") or ""
         team = item.get("team") or ""
@@ -80,9 +86,12 @@ def fetch_ashby_jobs(board="openai", query=None, max_results=100):
             "title": title,
             "company": board,
             "location": location,
-            "job_type": item.get("employmentType") or "",
-            "skills": [],
-            "description": clean_html(description),
+            "job_type": normalize_job_type(
+                title=title,
+                employment_type=item.get("employmentType", "")
+            ),
+            "skills": extracted_skills,
+            "description": cleaned_description,
             "keywords": " ".join(
                 value for value in [department, team] if value
             ),

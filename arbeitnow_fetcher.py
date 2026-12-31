@@ -2,6 +2,8 @@
 import requests
 import re
 from datetime import datetime, timezone
+from job_skill_extractor import extract_job_skills
+from job_type_utils import normalize_job_type
 API_URL = "https://www.arbeitnow.com/api/job-board-api"
 def clean_html(text):
     """Remove HTML tags from job descriptions."""
@@ -36,11 +38,9 @@ def fetch_arbeitnow_jobs(
             response.raise_for_status()
             result = response.json()
         except requests.RequestException as error:
-            print("Arbeitnow API request failed:", error)
-            break
-        except ValueError:
-            print("Invalid JSON response from Arbeitnow.")
-            break
+            raise RuntimeError("Arbeitnow API request failed.") from error
+        except ValueError as error:
+            raise RuntimeError("Invalid JSON response from Arbeitnow.") from error
         jobs = result.get("data", [])
         for item in jobs:
             title = item.get("title", "")
@@ -50,6 +50,11 @@ def fetch_arbeitnow_jobs(
             )
             tags = item.get("tags") or []
             job_types = item.get("job_types") or []
+            extracted_skills = extract_job_skills(
+                title=title,
+                description=description,
+                keywords=", ".join(tags)
+            )
             searchable_text = " ".join([
                 title,
                 company,
@@ -68,13 +73,10 @@ def fetch_arbeitnow_jobs(
                 ).date().isoformat()
             else:
                 posted_date = ""
-            type_text = " ".join(
-                job_types + tags
-            ).lower()
-            if "intern" in type_text:
-                job_type = "Internship"
-            else:
-                job_type = "Job"
+            job_type = normalize_job_type(
+                title=title,
+                employment_type=" ".join(job_types)
+            )
             if item.get("remote"):
                 location = (
                     item.get("location") or "Remote"
@@ -88,7 +90,7 @@ def fetch_arbeitnow_jobs(
                 "company": company,
                 "location": location,
                 "job_type": job_type,
-                "skills": ", ".join(tags),
+                "skills": extracted_skills,
                 "description": description,
                 "keywords": ", ".join(tags),
                 "application_url": item.get("url", ""),

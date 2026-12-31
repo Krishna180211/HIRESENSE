@@ -1,8 +1,8 @@
-
+from job_skill_extractor import extract_job_skills
 import os
 import re
 import requests
-
+from job_type_utils import normalize_job_type
 from datetime import datetime
 from dotenv import load_dotenv
 
@@ -62,12 +62,7 @@ def normalize_job(item, query):
         item.get("category", {}).get("label", "")
     )
 
-    job_type = extract_job_type(
-        title,
-        description,
-        category,
-        query
-    )
+    job_type = normalize_job_type(title=title)
 
     created = item.get("created", "")
 
@@ -90,7 +85,10 @@ def normalize_job(item, query):
         "company": company,
         "location": location,
         "job_type": job_type,
-        "skills": "",
+        "skills": extract_job_skills(
+            title=title,
+            description=description
+        ),
         "description": description,
         "keywords": ", ".join(
             value for value in [query, category]
@@ -148,12 +146,10 @@ def fetch_adzuna_jobs(
             result = response.json()
 
         except requests.RequestException as error:
-            print("Adzuna API request failed:", error)
-            break
+            raise RuntimeError("Adzuna API request failed.") from error
 
-        except ValueError:
-            print("Invalid JSON response from Adzuna.")
-            break
+        except ValueError as error:
+            raise RuntimeError("Invalid JSON response from Adzuna.") from error
 
         jobs = result.get("results", [])
 

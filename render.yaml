@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: hiresense
+    runtime: python
+    plan: free
+    buildCommand: npm ci && python --version && python -m pip install -r requirements-api.txt
+    startCommand: node index.js
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PYTHON_PATH
+        value: python3
+      - key: HIRESENSE_ONNX_MODEL_DIR
+        value: deployment_model
+      - key: HIRESENSE_VECTOR_DB_PATH
+        value: /tmp/hiresense-vector-db
+      - key: PGSSLMODE
+        value: verify-full
+      - key: PGSSLROOTCERT
+        value: certs/prod-ca-2021.crt
+      - key: PGHOST
+        sync: false
+      - key: PGPORT
+        value: "5432"
+      - key: PGDATABASE
+        sync: false
+      - key: PGUSER
+        sync: false
+      - key: PGPASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: JOOBLE_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false

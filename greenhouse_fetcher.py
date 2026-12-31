@@ -2,8 +2,8 @@
 import re
 import html
 import requests
-
-
+from job_type_utils import normalize_job_type
+from job_skill_extractor import extract_job_skills
 BASE_URL = "https://boards-api.greenhouse.io/v1/boards"
 
 
@@ -83,7 +83,10 @@ def fetch_greenhouse_jobs(
         location = (
             job.get("location") or {}
         ).get("name", "Not specified")
-
+        extracted_skills = extract_job_skills(
+            title=title,
+            description=description
+        )
         # Optional keyword filtering
 
         if query:
@@ -105,13 +108,10 @@ def fetch_greenhouse_jobs(
 
             "location": location,
 
-            "job_type": "Job",
-
-            "skills": "",
-
+            "job_type": normalize_job_type(title=title),
+            "skills": extracted_skills,
             "description": description,
-
-            "keywords": title,
+            "keywords": extracted_skills,
 
             "application_url": job.get(
                 "absolute_url", ""

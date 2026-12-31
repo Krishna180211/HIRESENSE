@@ -1,11 +1,15 @@
-
-import sqlite3
 import chromadb
+import os
 
-from sentence_transformers import SentenceTransformer
+from pathlib import Path
+from onnx_embedding import ONNXEmbeddingModel
+
+from project_paths import (
+    VECTOR_DB_PATH,
+    get_postgres_connection
+)
 
 
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 COLLECTION_NAME = "job_embeddings"
 
 
@@ -18,22 +22,32 @@ def create_document(job):
     )
 
 
-def sync_job_indexes(database_path, vector_db_path):
+def sync_job_indexes(database_path=None, vector_db_path=None):
+    if database_path is not None:
+        print(
+            "Note: database_path is deprecated. "
+            "PostgreSQL is now the job database."
+        )
 
-    conn = sqlite3.connect(database_path)
+    vector_db_path = str(
+        vector_db_path or VECTOR_DB_PATH
+    )
+
+    connection = get_postgres_connection()
 
     try:
-        cursor = conn.cursor()
+        cursor = connection.cursor()
 
         cursor.execute("""
             SELECT
-                JobID,
-                Title,
-                Skills,
-                Keywords,
-                Responsibilities
+                "JobID",
+                "Title",
+                "Skills",
+                "Keywords",
+                "Responsibilities"
             FROM job_descriptions
-            WHERE IsActive = 1
+            WHERE "IsActive" = 1
+            ORDER BY "JobID"
         """)
 
         jobs = cursor.fetchall()
@@ -42,9 +56,22 @@ def sync_job_indexes(database_path, vector_db_path):
             str(job[0]) for job in jobs
         }
 
-        # ---------------------------------
-        # 1. Connect to ChromaDB
-        # ---------------------------------
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS
+            idx_job_descriptions_search
+            ON job_descriptions
+            USING GIN (
+                to_tsvector(
+                    'english',
+                    COALESCE("Title", '') || ' ' ||
+                    COALESCE("Skills", '') || ' ' ||
+                    COALESCE("Keywords", '') || ' ' ||
+                    COALESCE("Responsibilities", '')
+                )
+            )
+        """)
+
+        connection.commit()
 
         client = chromadb.PersistentClient(
             path=vector_db_path
@@ -59,7 +86,6 @@ def sync_job_indexes(database_path, vector_db_path):
         )
 
         existing_by_id = {}
-
         stale_vector_ids = []
 
         for chroma_id, metadata, document in zip(
@@ -67,7 +93,6 @@ def sync_job_indexes(database_path, vector_db_path):
             existing["metadatas"],
             existing["documents"]
         ):
-
             db_job_id = str(
                 metadata.get("db_job_id", "")
             ) if metadata else ""
@@ -82,34 +107,26 @@ def sync_job_indexes(database_path, vector_db_path):
                 "title": metadata.get("title", "")
             }
 
-        # Remove stale vectors.
         if stale_vector_ids:
             collection.delete(
                 ids=stale_vector_ids
             )
 
-        # ---------------------------------
-        # 2. Find new or modified jobs
-        # ---------------------------------
-
         changed_jobs = []
 
         for job in jobs:
-
             job_id = str(job[0])
             title = str(job[1] or "")
             document = create_document(job)
 
             previous = existing_by_id.get(job_id)
 
-            if previous:
-
-                if (
-                    previous["document"] == document
-                    and previous["title"] == title
-                    and previous["id"] == f"job_{job_id}"
-                ):
-                    continue
+            if previous and (
+                previous["document"] == document
+                and previous["title"] == title
+                and previous["id"] == f"job_{job_id}"
+            ):
+                continue
 
             changed_jobs.append((
                 job_id,
@@ -117,119 +134,86 @@ def sync_job_indexes(database_path, vector_db_path):
                 document
             ))
 
-        # ---------------------------------
-        # 3. Update ChromaDB
-        # ---------------------------------
-
         if changed_jobs:
+            model = ONNXEmbeddingModel()
 
-            model = SentenceTransformer(
-                EMBEDDING_MODEL
+            embedding_batch_size = max(
+                1,
+                int(os.getenv("HIRESENSE_EMBEDDING_BATCH_SIZE", "1"))
             )
 
-            documents = [
-                item[2] for item in changed_jobs
-            ]
-
-            embeddings = model.encode(
-                documents,
-                show_progress_bar=True
-            ).tolist()
-
-            collection.upsert(
-                ids=[
-                    f"job_{item[0]}"
-                    for item in changed_jobs
-                ],
-                embeddings=embeddings,
-                documents=documents,
-                metadatas=[
-                    {
-                        "db_job_id": item[0],
-                        "title": item[1]
-                    }
-                    for item in changed_jobs
-                ]
+            upsert_batch_size = max(
+                1,
+                int(os.getenv("HIRESENSE_CHROMA_UPSERT_BATCH_SIZE", "32"))
             )
 
-        # ---------------------------------
-        # 4. Synchronize FTS5
-        # ---------------------------------
+            total_batches = (
+                len(changed_jobs) + upsert_batch_size - 1
+            ) // upsert_batch_size
 
-        cursor.execute("""
-            CREATE VIRTUAL TABLE IF NOT EXISTS
-            job_descriptions_fts
-            USING fts5(
-                JobID UNINDEXED,
-                Title,
-                Skills,
-                Keywords,
-                Responsibilities
-            )
-        """)
+            for start in range(0, len(changed_jobs), upsert_batch_size):
+                batch = changed_jobs[start:start + upsert_batch_size]
 
-        # Rebuild the FTS5 index from SQLite.
-        cursor.execute("""
-            DELETE FROM job_descriptions_fts
-        """)
+                documents = [item[2] for item in batch]
 
-        cursor.executemany("""
-            INSERT INTO job_descriptions_fts
-            (
-                JobID,
-                Title,
-                Skills,
-                Keywords,
-                Responsibilities
-            )
-            VALUES (?, ?, ?, ?, ?)
-        """, jobs)
+                embeddings = model.encode(
+                    documents,
+                    batch_size=embedding_batch_size,
+                    show_progress_bar=False
+                ).tolist()
 
-        conn.commit()
+                collection.upsert(
+                    ids=[f"job_{item[0]}" for item in batch],
+                    embeddings=embeddings,
+                    documents=documents,
+                    metadatas=[
+                        {
+                            "db_job_id": item[0],
+                            "title": item[1]
+                        }
+                        for item in batch
+                    ]
+                )
 
-        # ---------------------------------
-        # 5. Verify synchronization
-        # ---------------------------------
+                print(
+                    f"ChromaDB upsert batch "
+                    f"{start // upsert_batch_size + 1}/{total_batches}"
+                )
+
+                del embeddings, documents, batch
 
         cursor.execute("""
             SELECT COUNT(*)
             FROM job_descriptions
-            WHERE IsActive = 1
+            WHERE "IsActive" = 1
         """)
 
-        sqlite_count = cursor.fetchone()[0]
-
-        cursor.execute("""
-            SELECT COUNT(*)
-            FROM job_descriptions_fts
-        """)
-
-        fts_count = cursor.fetchone()[0]
-
+        postgres_count = cursor.fetchone()[0]
         chroma_count = collection.count()
 
         print("\nINDEX SYNCHRONIZATION REPORT")
         print("=" * 45)
-
-        print("SQLite jobs:", sqlite_count)
+        print("PostgreSQL jobs:", postgres_count)
         print("Changed ChromaDB documents:", len(changed_jobs))
         print("Removed stale vectors:", len(stale_vector_ids))
         print("Total ChromaDB vectors:", chroma_count)
-        print("FTS5 records:", fts_count)
+        print("PostgreSQL GIN index: ready")
 
-        if not (
-            sqlite_count == fts_count == chroma_count
-        ):
+        if postgres_count != chroma_count:
             raise RuntimeError(
                 "Index synchronization failed. "
-                "Check the database and vector indexes."
+                "PostgreSQL and ChromaDB counts do not match."
             )
 
         print("\nAll indexes synchronized successfully!")
 
     except Exception:
-        conn.rollback()
+        connection.rollback()
         raise
 
     finally:
-        conn.close()
+        connection.close()
+
+
+if __name__ == "__main__":
+    sync_job_indexes()

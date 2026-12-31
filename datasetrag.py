@@ -2,14 +2,12 @@ import os
 import re
 import json
 import time
-import sqlite3
+from psycopg.rows import dict_row
 import pandas as pd
 import chromadb
 import numpy as np
 from dotenv import load_dotenv
-from google import genai
-from google.genai.errors import ServerError, APIError
-from sentence_transformers import SentenceTransformer
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from profile_fetcher import (
@@ -24,28 +22,34 @@ from candidate_ranking import (
     rank_jobs_for_candidate
 )
 
-# Load Environment Variables & Initialize Client
+# Load environment variables. Gemini is initialized only when LLM analysis is requested.
 load_dotenv()
-api_key = os.getenv("GEMINI_API_KEY")
-if not api_key:
-    raise ValueError("GEMINI_API_KEY is missing! Check your .env file.")
-
-client = genai.Client(api_key=api_key)
 
 # Global Model & Path Configs
 from project_paths import (
     MAIN_DB_PATH,
     MAIN_VECTOR_DB_PATH,
     TEST_DB_PATH,
-    TEST_VECTOR_DB_PATH
+    VECTOR_DB_PATH,
+    get_postgres_connection
 )
 
 csv_path = "archive/job_dataset.csv"
 db_path = str(TEST_DB_PATH)
 table_name = "job_descriptions"
-vector_db_dir = str(TEST_VECTOR_DB_PATH)
+vector_db_dir = str(VECTOR_DB_PATH)
 
-embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+_embedding_model = None
+
+def get_embedding_model():
+    global _embedding_model
+
+    if _embedding_model is None:
+        from onnx_embedding import ONNXEmbeddingModel
+        print("Loading HireSense ONNX embedding model...")
+        _embedding_model = ONNXEmbeddingModel()
+
+    return _embedding_model
 
 
 def convert_csv_to_sqlite():
@@ -114,7 +118,7 @@ def build_vector_database(database_path=None, vector_path=None):
             "title": title
         })
     if ids:
-        embeddings = embedding_model.encode(
+        embeddings = get_embedding_model().encode(
             documents,
             show_progress_bar=True
         ).tolist()
@@ -214,20 +218,15 @@ def parse_user_query(user_prompt: str):
 def search_jobs_fts5(
     user_query: str,
     limit: int = 20,
-    database_path: str = None
+    database_path: str = None,
+    require_application_url: bool = False
 ):
     """
-    Search jobs using FTS5 keyword matching.
-    Supports custom database paths for testing.
+    Search jobs using PostgreSQL full-text search and the GIN index.
     """
 
-    database_path = database_path or db_path
-
-    conn = sqlite3.connect(database_path)
-    cursor = conn.cursor()
-
     words = re.findall(
-        r'\b[a-zA-Z0-9+#.]+\b',
+        r'\b[a-zA-Z0-9]+\b',
         user_query.lower()
     )
 
@@ -243,37 +242,66 @@ def search_jobs_fts5(
     ]
 
     if not keywords:
-        conn.close()
         return []
 
-    # Quote individual terms to avoid FTS5 syntax errors.
-    fts_query = " OR ".join(
-        '"' + word.replace('"', '""') + '"'
-        for word in keywords
-    )
+    fts_query = " | ".join(keywords)
+
+    conditions = [
+        '"IsActive" = 1',
+        """
+        to_tsvector(
+            'english',
+            COALESCE("Title", '') || ' ' ||
+            COALESCE("Skills", '') || ' ' ||
+            COALESCE("Keywords", '') || ' ' ||
+            COALESCE("Responsibilities", '')
+        ) @@ to_tsquery('english', %s)
+        """
+    ]
+
+    params = [fts_query]
+
+    if require_application_url:
+        conditions.append(
+            '"ApplicationURL" IS NOT NULL '
+            'AND TRIM("ApplicationURL") != %s'
+        )
+        params.append("")
+
+    params.append(limit)
+
+    connection = get_postgres_connection()
 
     try:
-        cursor.execute("""
-            SELECT JobID
-            FROM job_descriptions_fts
-            WHERE job_descriptions_fts MATCH ?
-            ORDER BY bm25(job_descriptions_fts)
-            LIMIT ?
-        """, (fts_query, limit))
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT "JobID"
+                FROM job_descriptions
+                WHERE {}
+                ORDER BY ts_rank(
+                    to_tsvector(
+                        'english',
+                        COALESCE("Title", '') || ' ' ||
+                        COALESCE("Skills", '') || ' ' ||
+                        COALESCE("Keywords", '') || ' ' ||
+                        COALESCE("Responsibilities", '')
+                    ),
+                    to_tsquery('english', %s)
+                ) DESC
+                LIMIT %s
+                """.format(" AND ".join(conditions)),
+                params[:-1] + [fts_query, params[-1]]
+            )
 
-        job_ids = [
-            str(row[0])
-            for row in cursor.fetchall()
-        ]
+            return [str(row[0]) for row in cursor.fetchall()]
 
-    except sqlite3.OperationalError as error:
-        print("FTS5 search error:", error)
-        job_ids = []
+    except Exception as error:
+        print("PostgreSQL keyword search error:", error)
+        return []
 
-    conn.close()
-
-    return job_ids
-
+    finally:
+        connection.close()
 
 
 
@@ -286,7 +314,9 @@ def query_rag_system_dynamic(
     job_type: str = None,
     experience_level: str = None,
     source: str = None,
-    candidate_profile: dict = None
+    candidate_profile: dict = None,
+    require_application_url: bool = False,
+    exclude_kaggle: bool = False
 ):
     """
     Hybrid job retrieval using:
@@ -318,20 +348,54 @@ def query_rag_system_dynamic(
 
     if total_vectors > 0:
 
-        query_embedding = embedding_model.encode(
+        query_embedding = get_embedding_model().encode(
             [user_prompt]
         ).tolist()
 
         results = collection.query(
             query_embeddings=query_embedding,
-            n_results=min(100, total_vectors)
+            n_results=total_vectors
         )
 
-        semantic_job_ids = [
-            str(metadata["db_job_id"])
-            for metadata in results["metadatas"][0]
-            if metadata and metadata.get("db_job_id") is not None
-        ]
+        SEMANTIC_DISTANCE_THRESHOLD = 1.25
+
+    eligible_job_ids = set()
+
+    if require_application_url:
+        connection = get_postgres_connection()
+
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    SELECT "JobID"
+                    FROM job_descriptions
+                    WHERE "IsActive" = 1
+                    AND "ApplicationURL" IS NOT NULL
+                    AND TRIM("ApplicationURL") != ''
+                """)
+
+                eligible_job_ids = {
+                    str(row[0]) for row in cursor.fetchall()
+                }
+        finally:
+            connection.close()
+
+    semantic_job_ids = [
+        str(metadata["db_job_id"])
+        for metadata, distance in zip(
+            results["metadatas"][0],
+            results["distances"][0]
+        )
+        if (
+            metadata
+            and metadata.get("db_job_id") is not None
+            and distance <= SEMANTIC_DISTANCE_THRESHOLD
+            and (
+                not require_application_url
+                or str(metadata["db_job_id"]) in eligible_job_ids
+            )
+        )
+    ]
 
     # ---------------------------------
     # 2. FTS5 keyword search
@@ -340,7 +404,8 @@ def query_rag_system_dynamic(
     keyword_job_ids = search_jobs_fts5(
         user_prompt,
         limit=100,
-        database_path=database_path
+        database_path=database_path,
+        require_application_url=require_application_url
     )
 
     # ---------------------------------
@@ -357,91 +422,104 @@ def query_rag_system_dynamic(
         return []
 
     # ---------------------------------
-    # 4. Build SQL filters
+    # ---------------------------------
+    # 4. Build PostgreSQL filters
     # ---------------------------------
 
     conditions = [
-        "JobID IN ({})".format(
-            ",".join(["?"] * len(combined_job_ids))
+        '"JobID" IN ({})'.format(
+            ",".join(["%s"] * len(combined_job_ids))
         ),
-        "IsActive = 1"
+        '"IsActive" = 1'
     ]
 
     params = list(combined_job_ids)
 
-    if location:
+    if require_application_url:
         conditions.append(
-            "LOWER(Location) LIKE ?"
+            '"ApplicationURL" IS NOT NULL '
+            'AND TRIM("ApplicationURL") != %s'
         )
-        params.append("%" + location.strip().lower() + "%")
+        params.append("")
+
+    if location:
+        normalized_location = location.strip().lower()
+
+        if normalized_location in ("india", "in"):
+            conditions.append(
+                '(LOWER("Location") LIKE %s '
+                'OR "Source" IN (\'Adzuna\', \'Jooble\'))'
+            )
+        else:
+            conditions.append('LOWER("Location") LIKE %s')
+
+        params.append("%" + normalized_location + "%")
 
     if job_type:
         if job_type.lower() == "internship":
             conditions.append(
-                "LOWER(TRIM(JobType)) = 'internship'"
+                "LOWER(TRIM(\"JobType\")) = 'internship'"
             )
 
         elif job_type.lower() in ["full-time", "full time"]:
             conditions.append(
                 """
-                LOWER(JobType) LIKE '%full-time%'
-                OR LOWER(JobType) LIKE '%full time%'
+                LOWER("JobType") LIKE '%full-time%'
+                OR LOWER("JobType") LIKE '%full time%'
                 """
             )
 
         elif job_type.lower() in ["part-time", "part time"]:
             conditions.append(
                 """
-                LOWER(JobType) LIKE '%part-time%'
-                OR LOWER(JobType) LIKE '%part time%'
+                LOWER("JobType") LIKE '%part-time%'
+                OR LOWER("JobType") LIKE '%part time%'
                 """
             )
 
         else:
-            conditions.append(
-                "LOWER(JobType) = ?"
-            )
+            conditions.append('LOWER("JobType") = %s')
             params.append(job_type.strip().lower())
 
     if experience_level:
-        conditions.append(
-            "LOWER(ExperienceLevel) LIKE ?"
-        )
-        params.append(
-            "%" + experience_level.strip().lower() + "%"
-        )
+        conditions.append('LOWER("ExperienceLevel") LIKE %s')
+        params.append("%" + experience_level.strip().lower() + "%")
 
     if source:
-        conditions.append(
-            "LOWER(Source) = ?"
-        )
+        conditions.append('LOWER("Source") = %s')
         params.append(source.strip().lower())
 
-    # ---------------------------------
-    # 5. Retrieve filtered jobs
-    # ---------------------------------
-
-    conn = sqlite3.connect(database_path)
-    conn.row_factory = sqlite3.Row
-
-    cursor = conn.cursor()
-
-    sql_query = """
-        SELECT *
-        FROM job_descriptions
-        WHERE {}
-    """.format(" AND ".join(
-        "(" + condition + ")"
-        for condition in conditions
-    ))
-
-    cursor.execute(sql_query, params)
-
-    rows = cursor.fetchall()
-
-    conn.close()
+    if exclude_kaggle:
+        conditions.append(
+            'LOWER(COALESCE("Source", %s)) <> %s'
+        )
+        params.extend(["", "kaggle"])
 
     # ---------------------------------
+    # 5. Retrieve filtered jobs from PostgreSQL
+    # ---------------------------------
+
+    connection = get_postgres_connection()
+
+    try:
+        with connection.cursor(row_factory=dict_row) as cursor:
+            sql_query = """
+                SELECT *
+                FROM job_descriptions
+                WHERE {}
+            """.format(
+                " AND ".join(
+                    "(" + condition + ")"
+                    for condition in conditions
+                )
+            )
+
+            cursor.execute(sql_query, params)
+            rows = cursor.fetchall()
+
+    finally:
+        connection.close()
+
     # 6. Preserve RRF ranking
     # ---------------------------------
 
@@ -518,7 +596,7 @@ def query_rag_system_dynamic(
                 job_description=job_description,
                 projects_text=candidate_projects,
                 skills_dict=skills_dict,
-                github_skills=candidate_profile.get("skills", []),
+                github_skills=candidate_profile.get("github_skills", []),
                 github_evidence=candidate_profile.get("github_evidence", [])
             )
             job["ats_details"] = ats_evaluation
@@ -538,6 +616,73 @@ def query_rag_system_dynamic(
         print("ATS scores calculated:", len(ats_scores))
         print("Eligible jobs:", len(ranked_jobs))
 
+
+    # ---------------------------------
+    # 8. Remove confirmed exact duplicates
+    # ---------------------------------
+
+    duplicate_connection = get_postgres_connection()
+
+    try:
+        with duplicate_connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT "JobID1", "JobID2"
+                FROM duplicate_pairs
+                WHERE "DuplicateType" IN ('Exact', 'Semantic')
+                  AND "Classification" = 'High-confidence candidate'
+                  AND "LastSeenAt" = (
+                      SELECT "LastRunAt"
+                      FROM detection_runs
+                      WHERE "RunID" = 1
+                  )
+            """)
+            duplicate_rows = cursor.fetchall()
+    finally:
+        duplicate_connection.close()
+
+    duplicate_adjacency = {}
+
+    for job_id1, job_id2 in duplicate_rows:
+        duplicate_adjacency.setdefault(job_id1, set()).add(job_id2)
+        duplicate_adjacency.setdefault(job_id2, set()).add(job_id1)
+
+    deduplicated_jobs = []
+    processed_duplicate_ids = set()
+
+    for job in ranked_jobs:
+        job_id = str(job["JobID"])
+
+        if job_id in duplicate_adjacency:
+            stack = [job_id]
+            duplicate_group = set()
+
+            while stack:
+                current_id = stack.pop()
+
+                if current_id in duplicate_group:
+                    continue
+
+                duplicate_group.add(current_id)
+
+                stack.extend(
+                    duplicate_adjacency.get(current_id, set())
+                    - duplicate_group
+                )
+
+            if duplicate_group & processed_duplicate_ids:
+                continue
+
+            processed_duplicate_ids.update(duplicate_group)
+
+        deduplicated_jobs.append(job)
+
+    removed_duplicates = len(ranked_jobs) - len(deduplicated_jobs)
+    ranked_jobs = deduplicated_jobs
+
+    print("\nDUPLICATE FILTERING")
+    print("High-confidence duplicate pairs detected:", len(duplicate_rows))
+    print("Duplicate search results removed:", removed_duplicates)
+    print("Results remaining:", len(ranked_jobs))
 
     # Apply top_k after candidate ranking
     ranked_jobs = ranked_jobs[:top_k]
@@ -562,25 +707,33 @@ def query_rag_system_dynamic(
 
 
 def get_job_skills_from_db(db_job_id: str, database_path: str = None) -> dict:
-    database_path = database_path or db_path
-
-    conn = sqlite3.connect(database_path)
-    cursor = conn.cursor()
+    connection = get_postgres_connection()
 
     try:
-        cursor.execute(
-            f"SELECT Skills, Keywords FROM {table_name} WHERE JobID = ?",
-            (db_job_id,)
-        )
-        row = cursor.fetchone()
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT "Skills", "Keywords"
+                FROM job_descriptions
+                WHERE "JobID" = %s
+            """, (db_job_id,))
+            row = cursor.fetchone()
     finally:
-        conn.close()
+        connection.close()
 
     if not row:
         return {"skills": [], "domains": []}
 
-    skills = [s.strip() for s in re.split(r'[;,]', row[0] or "") if s.strip()]
-    keywords = [k.strip() for k in re.split(r'[;,]', row[1] or "") if k.strip()]
+    skills = [
+        s.strip()
+        for s in re.split(r'[;,]', row[0] or "")
+        if s.strip()
+    ]
+
+    keywords = [
+        k.strip()
+        for k in re.split(r'[;,]', row[1] or "")
+        if k.strip()
+    ]
 
     return {
         "skills": list(set(skills)),
@@ -640,8 +793,8 @@ def calculate_project_semantic_skill_match(projects_text: str, skills_dict: dict
     if not skill_anchor.strip():
         return 0.0
 
-    project_embedding = embedding_model.encode([projects_text])
-    skill_embedding = embedding_model.encode([skill_anchor])
+    project_embedding = get_embedding_model().encode([projects_text])
+    skill_embedding = get_embedding_model().encode([skill_anchor])
     similarity = cosine_similarity(project_embedding, skill_embedding)[0][0]
     return round(float(np.clip(similarity, 0, 1)) * 100, 2)
 
@@ -721,6 +874,15 @@ def calculate_ats_score(
 
 
 def generate_llm_analysis(resume_text: str, job_details: dict, ats_data: dict) -> str:
+    from google import genai
+    from google.genai.errors import ServerError, APIError
+
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is missing. Configure it to use LLM analysis.")
+
+    client = genai.Client(api_key=api_key)
+
     dynamic_prompt = f"""
 You are an expert ATS and HR Consultant. Analyze the candidate's resume against the target job role.
 
@@ -785,7 +947,7 @@ Keep the analysis specific to the target job.
 Do not fabricate skills, experience, or qualifications.
 """
 
-    candidate_models = ["gemini-3.5-flash", "gemini-2.5-flash"]
+    candidate_models = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
 
     for model_name in candidate_models:
         for attempt in range(3):
@@ -807,9 +969,9 @@ Do not fabricate skills, experience, or qualifications.
 
 # Main Execution Block
 if __name__ == "__main__":
-    convert_csv_to_sqlite()
-    build_vector_database()
-    build_fts5_index()
+    print("HireSense PostgreSQL search engine")
+    print("Database: PostgreSQL")
+    print("Vector index: ChromaDB")
 
     github_profile = "https://github.com/Krishna180211"
     linkedin_pdf_path = "/Users/krishnasai/Desktop/HIRESENSE/profile.pdf"

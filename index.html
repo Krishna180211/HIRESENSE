@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +14,67 @@
 </head>
 
 <body>
+
+<div class="auth-screen" id="authScreen">
+    <div class="auth-brand">
+        <div class="brand-icon">H</div>
+        <span>Hire<span class="red">Sense</span></span>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-heading">
+            <span class="section-tag">AI CAREER INTELLIGENCE</span>
+            <h1 id="authTitle">Welcome <span class="red">Back.</span></h1>
+            <p id="authSubtitle">Sign in to continue your career journey.</p>
+        </div>
+
+        <form id="authForm">
+            <label for="authEmail">Email address</label>
+            <input id="authEmail" type="email" placeholder="you@example.com" required autocomplete="email">
+
+            <label for="authPassword">Password</label>
+            <input id="authPassword" type="password" placeholder="Enter your password" required minlength="8" autocomplete="current-password">
+
+            <button type="button" id="forgotPasswordBtn" class="auth-forgot-btn">Forgot password?</button>
+
+            <button type="submit" class="primary-btn auth-submit" id="authSubmit">
+                Sign In <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p id="authError" class="auth-error"></p>
+        </form>
+
+        <form id="forgotPasswordForm" style="display:none;">
+            <label for="forgotEmail">Email address</label>
+            <input id="forgotEmail" type="email" placeholder="you@example.com" required autocomplete="email">
+            <button type="submit" class="primary-btn auth-submit" id="forgotSubmit">
+                Send Reset Link <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <p id="forgotMessage" class="auth-error" aria-live="polite"></p>
+            <button type="button" id="backToLoginFromForgot" class="auth-forgot-btn">Back to sign in</button>
+        </form>
+
+        <form id="resetPasswordForm" style="display:none;">
+            <label for="resetPassword">New password</label>
+            <input id="resetPassword" type="password" minlength="8" maxlength="72" required autocomplete="new-password" placeholder="Enter new password">
+
+            <label for="resetPasswordConfirm">Confirm new password</label>
+            <input id="resetPasswordConfirm" type="password" minlength="8" maxlength="72" required autocomplete="new-password" placeholder="Confirm new password">
+
+            <button type="submit" class="primary-btn auth-submit" id="resetSubmit">
+                Update Password <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <p id="resetMessage" class="auth-error" aria-live="polite"></p>
+        </form>
+
+        <div class="auth-switch">
+            <span id="authSwitchText">New to HireSense?</span>
+            <button type="button" id="authSwitch">Create an account</button>
+        </div>
+    </div>
+
+    <p class="auth-footer">© 2026 HireSense · Smarter career decisions.</p>
+</div>
 
 <div class="app">
 
@@ -59,30 +121,20 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <div class="upgrade-card">
-                <div class="upgrade-icon">
-                    <i class="fa-solid fa-bolt"></i>
-                </div>
-                <h4>Career Growth</h4>
-                <p>Build your profile and discover better opportunities.</p>
-                <button onclick="showToast('More features coming soon!')">
-                    Explore Features <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </div>
 
-            <a href="#settings" class="nav-link">
-                <i class="fa-solid fa-gear"></i>
-                Settings
-            </a>
 
             <div class="user-profile">
-                <div class="avatar">KS</div>
-                <div>
-                    <strong>Krishna Sai</strong>
+                <div class="avatar">HS</div>
+                <div class="user-details">
+                    <strong>Candidate</strong>
                     <small>Candidate Account</small>
                 </div>
-                <i class="fa-solid fa-ellipsis"></i>
             </div>
+
+            <button type="button" class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+            </button>
         </div>
 
     </aside>
@@ -96,7 +148,9 @@
                 <button class="menu-toggle" id="menuToggle">
                     <i class="fa-solid fa-bars"></i>
                 </button>
-                <span class="breadcrumb">Workspace / <strong>Dashboard</strong></span>
+                <span class="breadcrumb">
+                    Workspace / <strong>Dashboard</strong>
+                </span>
             </div>
 
             <div class="top-right">
@@ -105,7 +159,8 @@
                     AI System Active
                 </div>
 
-                <button class="notification-btn" onclick="showToast('No new notifications')">
+                <button class="notification-btn"
+                    onclick="showToast('No new notifications')">
                     <i class="fa-regular fa-bell"></i>
                     <span></span>
                 </button>
@@ -124,9 +179,14 @@
                         AI CAREER INTELLIGENCE PLATFORM
                     </div>
 
-                    <h1>Career Intelligence <span class="red">Dashboard.</span></h1>
+                    <h1>
+                        Career Intelligence <span class="red">Dashboard.</span>
+                    </h1>
 
-                    <p>Discover opportunities. Understand your potential. Build your future.</p>
+                    <p>
+                        Discover opportunities. Understand your potential.
+                        Build your future.
+                    </p>
                 </div>
 
                 <button class="primary-btn" onclick="navigateTo('resume')">
@@ -135,42 +195,240 @@
                 </button>
             </div>
 
+
+            <!-- PROFILE ONBOARDING -->
+            <div id="dashboardOnboarding" class="dashboard-onboarding">
+
+                <section class="onboarding-hero">
+                    <div class="onboarding-intro">
+                        <span class="section-tag">YOUR CAREER JOURNEY STARTS HERE</span>
+                        <h2>Turn your potential into your next opportunity.</h2>
+                        <p>
+                            Welcome to HireSense. Build your career profile to discover
+                            relevant opportunities, understand your strengths and make
+                            smarter career decisions.
+                        </p>
+                    </div>
+
+                    <div class="onboarding-progress">
+                        <div class="onboarding-progress-heading">
+                            <div>
+                                <span class="onboarding-progress-label">YOUR PROFILE</span>
+                                <strong>Setup progress</strong>
+                            </div>
+                            <strong id="onboardingProgressText">0 of 2 complete</strong>
+                        </div>
+                        <div class="onboarding-progress-track">
+                            <div id="onboardingProgressFill"></div>
+                        </div>
+                        <p id="onboardingStatusText">
+                            Complete both steps to unlock your personalized Dashboard.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="onboarding-setup-section">
+                    <div class="onboarding-section-heading">
+                        <div>
+                            <span class="section-tag">GET STARTED</span>
+                            <h3>Build your profile</h3>
+                            <p>Two simple steps help HireSense understand your career potential.</p>
+                        </div>
+                        <span class="onboarding-time">
+                            <i class="fa-regular fa-clock"></i> Quick setup
+                        </span>
+                    </div>
+
+                    <div class="onboarding-cards">
+                        <article class="onboarding-card" id="resumeOnboardingCard">
+                            <div class="onboarding-card-top">
+                                <div class="onboarding-card-icon">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <span class="onboarding-step">STEP 01</span>
+                            </div>
+                            <h3>Analyze your resume</h3>
+                            <p>
+                                Upload your PDF resume to identify your skills, education,
+                                experience and projects.
+                            </p>
+                            <ul class="onboarding-card-points">
+                                <li><i class="fa-solid fa-check"></i> Extract your professional skills</li>
+                                <li><i class="fa-solid fa-check"></i> Discover relevant job opportunities</li>
+                                <li><i class="fa-solid fa-check"></i> Understand your profile strengths</li>
+                            </ul>
+                            <div class="onboarding-card-footer">
+                                <span id="resumeOnboardingStatus" class="onboarding-pending">Not completed</span>
+                                <button class="primary-btn" onclick="navigateTo('resume')">
+                                    Analyze Resume <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="onboarding-card" id="githubOnboardingCard">
+                            <div class="onboarding-card-top">
+                                <div class="onboarding-card-icon github-onboarding-icon">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <span class="onboarding-step">STEP 02</span>
+                            </div>
+                            <h3>Analyze your GitHub</h3>
+                            <p>
+                                Enter your GitHub username to explore your public repositories,
+                                coding activity and technical strengths.
+                            </p>
+                            <ul class="onboarding-card-points">
+                                <li><i class="fa-solid fa-check"></i> Identify technologies you use</li>
+                                <li><i class="fa-solid fa-check"></i> Highlight your project experience</li>
+                                <li><i class="fa-solid fa-check"></i> Discover technical skill strengths</li>
+                            </ul>
+                            <div class="onboarding-card-footer">
+                                <span id="githubOnboardingStatus" class="onboarding-pending">Not completed</span>
+                                <button class="primary-btn" onclick="navigateTo('github')">
+                                    Analyze GitHub <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="onboarding-unlocks">
+                    <div class="onboarding-section-heading">
+                        <div>
+                            <span class="section-tag">YOUR CAREER TOOLKIT</span>
+                            <h3>What you’ll unlock</h3>
+                            <p>Bring your resume and coding experience together to get a clearer picture of your career readiness.</p>
+                        </div>
+                    </div>
+
+                    <div class="onboarding-feature-grid">
+                        <article class="onboarding-feature">
+                            <div class="onboarding-feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+                            <h4>Personalized job matches</h4>
+                            <p>Find opportunities aligned with your skills and profile.</p>
+                        </article>
+                        <article class="onboarding-feature">
+                            <div class="onboarding-feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                            <h4>Profile insights</h4>
+                            <p>Understand your profile strengths and compatibility.</p>
+                        </article>
+                        <article class="onboarding-feature">
+                            <div class="onboarding-feature-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <h4>Skill gap analysis</h4>
+                            <p>Identify skills to develop for your target career role.</p>
+                        </article>
+                        <article class="onboarding-feature">
+                            <div class="onboarding-feature-icon"><i class="fa-brands fa-github"></i></div>
+                            <h4>GitHub insights</h4>
+                            <p>Showcase your technologies and project experience.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="onboarding-how">
+                    <div class="onboarding-how-heading">
+                        <span class="section-tag">SIMPLE BY DESIGN</span>
+                        <h3>Your journey with HireSense</h3>
+                    </div>
+                    <div class="onboarding-how-steps">
+                        <div class="onboarding-how-step">
+                            <span>01</span>
+                            <div><strong>Build your profile</strong><p>Upload your resume and analyze GitHub.</p></div>
+                        </div>
+                        <div class="onboarding-how-step">
+                            <span>02</span>
+                            <div><strong>Explore your insights</strong><p>Review your skills, strengths and career fit.</p></div>
+                        </div>
+                        <div class="onboarding-how-step">
+                            <span>03</span>
+                            <div><strong>Discover opportunities</strong><p>Explore relevant jobs and plan your next move.</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="onboarding-benefits">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>
+                        Your profile is used to personalize your HireSense experience.
+                        You can explore Job Matches even before completing both setup steps.
+                    </span>
+                </div>
+            </div>
+
+                <section id="onboardingCompletion" class="onboarding-completion" hidden>
+                    <div class="completion-success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span class="section-tag">PROFILE SETUP COMPLETE</span>
+                    <h2>Your career journey starts now!</h2>
+                    <p>
+                        Your resume and GitHub profile have both been analyzed.
+                        HireSense is ready to bring your career insights together.
+                    </p>
+                    <div class="completion-checklist">
+                        <span><i class="fa-solid fa-circle-check"></i> Resume analysis completed</span>
+                        <span><i class="fa-solid fa-circle-check"></i> GitHub analysis completed</span>
+                    </div>
+                    <div class="completion-progress">
+                        <strong>2 of 2 steps completed</strong>
+                        <div class="onboarding-progress-track">
+                            <div class="completion-progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="completion-redirect">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Opening your Career Intelligence Dashboard...
+                    </p>
+                </section>
+
+            <div id="dashboardAnalytics" hidden>
             <!-- STATS -->
             <div class="stats-grid reveal">
 
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Total Jobs Indexed</span>
-                        <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
                     </div>
-                    <h2>1,533</h2>
-                    <small class="positive"><i class="fa-solid fa-arrow-trend-up"></i> Job database</small>
+                    <h2 id="dashboardTotalJobs">—</h2>
+                    <small class="positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        Job database
+                    </small>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Eligible Jobs</span>
-                        <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
                     </div>
-                    <h2>160</h2>
+                    <h2 id="dashboardEligibleJobs">—</h2>
                     <small class="positive">Based on profile matching</small>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>GitHub Skills</span>
-                        <div class="stat-icon"><i class="fa-brands fa-github"></i></div>
+                        <div class="stat-icon">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
                     </div>
-                    <h2>07</h2>
+                    <h2 id="dashboardGithubSkills">0</h2>
                     <small class="positive">Skills detected</small>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Matching Opportunities</span>
-                        <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
                     </div>
-                    <h2>03</h2>
+                    <h2 id="dashboardMatchingJobs">0</h2>
                     <small class="positive">Top recommendations</small>
                 </div>
 
@@ -186,15 +444,16 @@
                             <span class="section-tag">PROFILE PERFORMANCE</span>
                             <h3>ATS Compatibility</h3>
                         </div>
-                        <button class="icon-button" onclick="showToast('ATS score details')">
+                        <button class="icon-button"
+                            onclick="showToast('ATS score details')">
                             <i class="fa-solid fa-ellipsis"></i>
                         </button>
                     </div>
 
                     <div class="ats-content">
-                        <div class="score-circle" style="--score:30">
+                        <div class="score-circle" id="dashboardAtsCircle" style="--score:0">
                             <div class="score-inner">
-                                <strong>30<span>%</span></strong>
+                                <strong><span id="dashboardAtsScore">—</span><span>%</span></strong>
                                 <small>Average Score</small>
                             </div>
                         </div>
@@ -202,16 +461,27 @@
                         <div class="ats-description">
                             <span class="warning-label">Needs Improvement</span>
                             <h4>Your profile has growth potential.</h4>
-                            <p>Improve your resume structure and demonstrate more job-specific skills to increase compatibility.</p>
-                            <button class="text-btn" onclick="navigateTo('resume')">
-                                View Analysis <i class="fa-solid fa-arrow-right"></i>
+                            <p>
+                                Improve your resume structure and demonstrate
+                                more job-specific skills to increase compatibility.
+                            </p>
+                            <button class="text-btn"
+                                onclick="navigateTo('resume')">
+                                View Analysis
+                                <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="score-legend">
-                        <span><i class="legend-dot red-dot"></i> Current score</span>
-                        <span><i class="legend-dot grey-dot"></i> Remaining score</span>
+                        <span>
+                            <i class="legend-dot red-dot"></i>
+                            Current score
+                        </span>
+                        <span>
+                            <i class="legend-dot grey-dot"></i>
+                            Remaining score
+                        </span>
                     </div>
                 </div>
 
@@ -222,36 +492,14 @@
                             <span class="section-tag">TECHNICAL PROFILE</span>
                             <h3>Detected Skills</h3>
                         </div>
-                        <button class="text-btn" onclick="navigateTo('github')">View all</button>
+                        <button class="text-btn"
+                            onclick="navigateTo('github')">
+                            View all
+                        </button>
                     </div>
 
-                    <div class="skill-list">
-
-                        <div class="skill-item">
-                            <div><span>Python</span><strong>Detected</strong></div>
-                            <div class="progress-track"><div style="width:85%"></div></div>
-                        </div>
-
-                        <div class="skill-item">
-                            <div><span>JavaScript</span><strong>Detected</strong></div>
-                            <div class="progress-track"><div style="width:75%"></div></div>
-                        </div>
-
-                        <div class="skill-item">
-                            <div><span>HTML / CSS</span><strong>Detected</strong></div>
-                            <div class="progress-track"><div style="width:80%"></div></div>
-                        </div>
-
-                        <div class="skill-item">
-                            <div><span>Flask</span><strong>Detected</strong></div>
-                            <div class="progress-track"><div style="width:65%"></div></div>
-                        </div>
-
-                        <div class="skill-item">
-                            <div><span>ChromaDB</span><strong>Detected</strong></div>
-                            <div class="progress-track"><div style="width:55%"></div></div>
-                        </div>
-
+                    <div class="skill-list" id="dashboardDetectedSkills">
+                        <p class="muted">Your detected skills will appear here.</p>
                     </div>
 
                     <p class="panel-note">
@@ -273,67 +521,15 @@
                     </div>
 
                     <button class="outline-btn" onclick="navigateTo('jobs')">
-                        Explore Jobs <i class="fa-solid fa-arrow-right"></i>
+                        Explore Jobs
+                        <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
 
-                <div class="job-list">
-
-                    <div class="job-card">
-                        <div class="company-icon red-company">K</div>
-                        <div class="job-details">
-                            <h4>Backend Developer - Entry Level</h4>
-                            <p>Kaggle Jobs · Fresher</p>
-                            <div class="job-tags">
-                                <span>Python</span><span>Flask</span><span>Java</span><span>SQL</span>
-                            </div>
-                        </div>
-                        <div class="job-score">
-                            <strong>100.0</strong>
-                            <small>Hybrid Score</small>
-                        </div>
-                        <button class="arrow-button" onclick="showToast('Job details coming soon')">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </button>
-                    </div>
-
-                    <div class="job-card">
-                        <div class="company-icon dark-company">B</div>
-                        <div class="job-details">
-                            <h4>Backend Developer - Entry Level</h4>
-                            <p>Kaggle Jobs · Fresher</p>
-                            <div class="job-tags">
-                                <span>Python</span><span>Flask</span><span>Git</span><span>Docker</span>
-                            </div>
-                        </div>
-                        <div class="job-score">
-                            <strong>97.63</strong>
-                            <small>Hybrid Score</small>
-                        </div>
-                        <button class="arrow-button" onclick="showToast('Job details coming soon')">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </button>
-                    </div>
-
-                    <div class="job-card">
-                        <div class="company-icon grey-company">S</div>
-                        <div class="job-details">
-                            <h4>Software Developer - Entry Level</h4>
-                            <p>Kaggle Jobs · Fresher</p>
-                            <div class="job-tags">
-                                <span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                        </div>
-                        <div class="job-score">
-                            <strong>79.21</strong>
-                            <small>Hybrid Score</small>
-                        </div>
-                        <button class="arrow-button" onclick="showToast('Job details coming soon')">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </button>
-                    </div>
-
+                <div class="job-list" id="dashboardJobRecommendations">
+                    <p class="muted">Your personalized job recommendations will appear here.</p>
                 </div>
+
             </div>
 
             <!-- AI INSIGHTS -->
@@ -342,22 +538,41 @@
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
 
-                <div class="insight-content">
+                <div class="insight-content career-assistant-content">
                     <span class="section-tag">GEMINI AI CAREER ASSISTANT</span>
                     <h3>Your next career move starts here.</h3>
-                    <p>
-                        Your profile demonstrates Python and Flask experience.
-                        Strengthen your backend portfolio by documenting your projects,
-                        demonstrating API development and highlighting relevant database skills.
+                    <p class="career-assistant-subtitle">
+                        Ask Career AI about your resume, skills, internships, projects or career path.
                     </p>
-                    <button class="primary-btn" onclick="navigateTo('resume')">
-                        Explore AI Analysis <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+
+                    <div id="careerChatMessages" class="career-chat-messages"
+                         aria-live="polite">
+                        <div class="career-chat-message assistant">
+                            Hi! I'm your HireSense career assistant. Ask me anything about your career goals.
+                        </div>
+                    </div>
+
+                    <form id="careerChatForm" class="career-chat-form">
+                        <textarea id="careerChatInput"
+                            maxlength="3000"
+                            rows="2"
+                            placeholder="Ask about your resume, skills or career..."
+                            aria-label="Message the AI career assistant"
+                            required></textarea>
+                        <button type="submit" id="careerChatSend" class="primary-btn">
+                            Ask Career AI
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <p id="careerChatStatus" class="career-chat-status"
+                       role="status"></p>
                 </div>
 
                 <div class="insight-decoration">
                     <i class="fa-solid fa-brain"></i>
                 </div>
+            </div>
+
             </div>
 
         </section>
@@ -368,11 +583,18 @@
             <div class="page-heading">
                 <span class="section-tag">PROFILE EVALUATION</span>
                 <h1>Resume <span class="red">Analysis.</span></h1>
-                <p>Upload your resume and evaluate your compatibility with target jobs.</p>
+                <p>
+                    Upload your resume and evaluate your compatibility with target jobs.
+                </p>
             </div>
 
+            <!-- RESUME UPLOAD PANEL -->
             <div class="panel upload-panel">
-                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+
+                <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
                 <h3>Upload Your Resume</h3>
                 <p>Upload your PDF resume to begin AI-powered analysis.</p>
 
@@ -385,16 +607,40 @@
 
                 <p id="fileName" class="file-name">No file selected</p>
 
-                <button class="primary-btn" id="analyzeBtn">
+                <button class="primary-btn" id="analyzeBtn" type="button">
                     <i class="fa-solid fa-magnifying-glass-chart"></i>
                     Analyze Resume
                 </button>
+
+                <button class="primary-btn" id="removeResumeBtn" type="button">
+                    <i class="fa-solid fa-trash"></i>
+                    Remove Resume
+                </button>
+
             </div>
 
+            <!-- ANALYSIS RESULTS -->
             <div class="panel">
                 <h3>Analysis Results</h3>
-                <p class="muted">Your resume analysis results will appear here after backend integration.</p>
                 <div id="analysisResult"></div>
+            </div>
+
+            <!-- AUTOMATIC RESUME RECOMMENDATIONS -->
+            <div class="panel">
+                <h3>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Recommended Jobs & Internships
+                </h3>
+
+                <p class="muted">
+                    Opportunities matched automatically using your uploaded resume.
+                </p>
+
+                <div id="resumeRecommendations">
+                    <p class="muted">
+                        Upload and analyze your resume to get personalized recommendations.
+                    </p>
+                </div>
             </div>
 
         </section>
@@ -412,10 +658,126 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input id="jobSearch" type="text" placeholder="Search job titles or skills...">
                 </div>
+
+                <div class="job-filters">
+                    <input id="locationFilter" type="text" placeholder="Location (e.g. Chennai)">
+
+                    <select id="jobTypeFilter">
+                        <option value="">All Job Types</option>
+                        <option value="Job">Jobs</option>
+                        <option value="Internship">Internships</option>
+                        <option value="Full-time">Full-time</option>
+                    </select>
+
+                    <select id="experienceFilter">
+                        <option value="">All Experience Levels</option>
+                        <option value="Fresher">Fresher</option>
+                        <option value="Experienced">Experienced</option>
+                        <option value="Entry-Level">Entry-Level</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Mid-Level">Mid-Level</option>
+                        <option value="Mid-Senior Level">Mid-Senior Level</option>
+                        <option value="Senior-Level">Senior-Level</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Lead">Lead</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+
+                    <select id="sourceFilter">
+                        <option value="">All Sources</option>
+                        <option value="Kaggle">Kaggle</option>
+                        <option value="Jooble">Jooble</option>
+                        <option value="Greenhouse">Greenhouse</option>
+                        <option value="Arbeitnow">Arbeitnow</option>
+                        <option value="Adzuna">Adzuna</option>
+                        <option value="Lever">Lever</option>
+                        <option value="Ashby">Ashby</option>
+                    </select>
+                </div>
+
                 <div id="allJobs">
                     <p class="muted">Your personalized job recommendations will appear here.</p>
                 </div>
             </div>
+        </section>
+
+        <!-- SKILL GAP ANALYSIS SECTION -->
+        <section class="page-section hidden-section" id="skills-page">
+
+            <div class="page-heading">
+                <span class="section-tag">CAREER DEVELOPMENT INTELLIGENCE</span>
+                <h1>Skill Gap <span class="red">Analysis.</span></h1>
+                <p>
+                    Discover the skills you have, identify missing skills,
+                    and build a roadmap toward your target career.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Choose Your Analysis</h3>
+
+                <p class="muted">
+                    Compare your profile against recommended jobs or a specific career role.
+                </p>
+
+                <!-- EQUAL-SPACING CONTROLS -->
+                <div class="skill-gap-controls">
+
+                    <select id="skillGapMode">
+                        <option value="recommended">My Recommended Jobs</option>
+                        <option value="specific">Specific Job / Role</option>
+                    </select>
+
+                    <div id="skillGapTargetContainer" class="hidden-section">
+                        <input
+                            type="text"
+                            id="skillGapTarget"
+                            placeholder="Enter a target role (e.g. Python Developer)"
+                        >
+                    </div>
+
+                    <button class="primary-btn" id="analyzeSkillGapBtn" type="button">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Analyze Skill Gaps
+                    </button>
+
+                </div>
+            </div>
+
+            <div id="skillGapResults">
+
+                <div class="panel">
+                    <h3>Overall Skill Coverage</h3>
+                    <p class="muted">
+                        Your skill coverage will appear here after analysis.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <h3>Skills You Have</h3>
+                    <div id="matchedSkills">
+                        <p class="muted">Your matched skills will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Skills You Need to Learn</h3>
+                    <div id="missingSkills">
+                        <p class="muted">Your missing skills will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Recommended Learning Roadmap</h3>
+                    <div id="skillLearningRoadmap">
+                        <p class="muted">
+                            Your personalized learning roadmap will appear here.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
         </section>
 
         <!-- GITHUB SECTION -->
@@ -432,6 +794,7 @@
                     <input id="githubUrl" type="url" placeholder="Enter your GitHub profile URL">
                     <button class="primary-btn" id="githubAnalyze">Analyze Profile</button>
                 </div>
+
                 <div id="githubResult">
                     <p class="muted">Connect your GitHub analysis backend to display repository evidence.</p>
                 </div>
@@ -450,6 +813,11 @@
 
 <div class="toast" id="toast"></div>
 
+<script>
+    // Empty for same-origin local development.
+    // Set the deployed backend URL when production hosting is configured.
+    window.HIRESENSE_API_BASE_URL = "http://127.0.0.1:3000";
+</script>
 <script src="script.js"></script>
 </body>
 </html>

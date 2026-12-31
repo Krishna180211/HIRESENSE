@@ -1,7 +1,7 @@
-
+from job_skill_extractor import extract_job_skills
 import os
 import requests
-
+from job_type_utils import normalize_job_type
 from dotenv import load_dotenv
 load_dotenv()
 API_KEY = os.getenv("JOOBLE_API_KEY")
@@ -74,11 +74,10 @@ def normalize_job(item, query):
 
     employment_type = item.get("type") or ""
 
-    job_type = extract_job_type(
-        title,
-        employment_type
+    job_type = normalize_job_type(
+        title=title,
+        employment_type=employment_type
     )
-
     experience_level = extract_experience(
         title,
         description
@@ -91,10 +90,16 @@ def normalize_job(item, query):
         "company": company,
         "location": location,
         "job_type": job_type,
-        "skills": "",
+        "skills": extract_job_skills(
+            title=title,
+            description=description
+        ),
         "description": description,
         "experience_level": experience_level,
-        "keywords": query,
+        "keywords": extract_job_skills(
+            title=title,
+            description=description
+        ),
         "application_url": item.get("link", ""),
         "posted_date": item.get("updated", "")
     }
@@ -147,12 +152,10 @@ def fetch_jooble_jobs(
             result = response.json()
 
         except requests.RequestException as error:
-            print("Jooble API request failed:", error)
-            break
+            raise RuntimeError("Jooble API request failed.") from error
 
-        except ValueError:
-            print("Invalid JSON response from Jooble.")
-            break
+        except ValueError as error:
+            raise RuntimeError("Invalid JSON response from Jooble.") from error
 
         if not isinstance(result, dict):
             print("Unexpected Jooble API response.")

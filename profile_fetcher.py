@@ -5,35 +5,94 @@ import base64
 import json
 import tempfile
 import subprocess
+import base64
 import shutil
 from pypdf import PdfReader
 
+def get_github_api_headers():
+    """Build authentication headers for GitHub API requests."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+    }
+
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    return headers
+
 def get_github_readme(owner: str, repo: str) -> str:
     """
-    Fetches and decodes README content from a public GitHub repository.
+    Finds and retrieves a README from anywhere in a GitHub repository.
+    Returns an empty string when no README exists.
     """
-    url = f"https://api.github.com/repos/{owner}/{repo}/readme"
+    base_url = f"https://api.github.com/repos/{owner}/{repo}"
+    headers = get_github_api_headers()
 
     try:
-        response = requests.get(url, timeout=10)
+        repo_response = requests.get(
+            base_url,
+            headers=headers,
+            timeout=20
+        )
 
-        if response.status_code != 200:
+        if repo_response.status_code != 200:
             return ""
 
-        data = response.json()
-        encoded_content = data.get("content", "")
+        branch = repo_response.json().get("default_branch", "main")
 
-        if not encoded_content:
+        tree_url = f"{base_url}/git/trees/{branch}?recursive=1"
+        tree_response = requests.get(
+            tree_url,
+            headers=headers,
+            timeout=30
+        )
+
+        if tree_response.status_code != 200:
             return ""
 
-        readme_text = base64.b64decode(
-            encoded_content
-        ).decode("utf-8", errors="replace")
+        readme_files = [
+            item["path"]
+            for item in tree_response.json().get("tree", [])
+            if item.get("type") == "blob"
+            and item["path"].split("/")[-1].lower().startswith("readme")
+        ]
 
-        return readme_text[:2500]
+        if not readme_files:
+            return ""
+
+        readme_files.sort(
+            key=lambda file: ("/" in file, len(file))
+        )
+
+        for readme_path in readme_files:
+            encoded_path = requests.utils.quote(readme_path, safe="/")
+            content_url = f"{base_url}/contents/{encoded_path}?ref={branch}"
+
+            response = requests.get(
+                content_url,
+                headers=headers,
+                timeout=20
+            )
+
+            if response.status_code != 200:
+                continue
+
+            data = response.json()
+            encoded_content = data.get("content", "").strip()
+
+            if data.get("encoding") == "base64" and encoded_content:
+                return base64.b64decode(
+                    encoded_content
+                ).decode("utf-8", errors="replace")[:2500]
+
+        return ""
 
     except Exception:
         return ""
+
 
 def get_github_repo_dependencies(owner: str, repo: str) -> list:
     """
@@ -55,7 +114,11 @@ def get_github_repo_dependencies(owner: str, repo: str) -> list:
         )
 
         try:
-            response = requests.get(url, timeout=10)
+            response = requests.get(
+                url,
+                headers=get_github_api_headers(),
+                timeout=10
+            )
 
             if response.status_code != 200:
                 continue
@@ -119,10 +182,11 @@ def get_github_repo_dependencies(owner: str, repo: str) -> list:
 
 
 
+
 def get_github_source_content(owner: str, repo: str, max_files: int = 5) -> dict:
     """
-    Clone a public repository temporarily and read up to max_files
-    relevant source files without using the GitHub REST API.
+    Fetch source-code files from a public GitHub repository
+    using the GitHub REST API.
     """
     source_content = {}
 
@@ -143,89 +207,134 @@ def get_github_source_content(owner: str, repo: str, max_files: int = 5) -> dict
         "index.ts", "app.js", "server.js", "main.java"
     }
 
+    headers = get_github_api_headers()
+
     try:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            repo_url = f"https://github.com/{owner}/{repo}.git"
+        # Get repository default branch
+        repo_url = f"https://api.github.com/repos/{owner}/{repo}"
 
-            result = subprocess.run(
-                [
-                    "git", "clone", "--depth", "1",
-                    "--quiet", repo_url, temp_dir
-                ],
-                capture_output=True,
-                text=True,
-                timeout=90
+        response = requests.get(
+            repo_url,
+            headers=headers,
+            timeout=20
+        )
+
+        if response.status_code != 200:
+            print(
+                f"GitHub repository details failed: {repo} | "
+                f"Status: {response.status_code} | "
+                f"Error: {response.text[:300]}"
+            )
+            return {}
+
+        default_branch = response.json().get("default_branch")
+
+        if not default_branch:
+            return {}
+
+        # Retrieve repository file tree
+        tree_url = (
+            f"https://api.github.com/repos/{owner}/{repo}"
+            f"/git/trees/{default_branch}?recursive=1"
+        )
+
+        response = requests.get(
+            tree_url,
+            headers=headers,
+            timeout=30
+        )
+
+        if response.status_code != 200:
+            print(f"GitHub source tree failed: {repo}")
+            return {}
+
+        tree_data = response.json()
+
+        if tree_data.get("truncated"):
+            print(f"Warning: GitHub tree truncated for {repo}")
+
+        candidates = []
+
+        for item in tree_data.get("tree", []):
+            if item.get("type") != "blob":
+                continue
+
+            file_path = item.get("path", "")
+            filename = file_path.split("/")[-1]
+            extension = os.path.splitext(filename)[1].lower()
+
+            if extension not in allowed_extensions:
+                continue
+
+            path_parts = file_path.lower().split("/")
+
+            if any(
+                directory in ignored_directories
+                for directory in path_parts[:-1]
+            ):
+                continue
+
+            lower_name = filename.lower()
+
+            if (
+                lower_name.startswith("test_")
+                or lower_name.endswith("_test.py")
+                or lower_name.endswith(".min.js")
+                or lower_name.endswith(".min.css")
+                or lower_name.endswith(".map")
+                or lower_name.startswith(("bundle.", "vendor."))
+            ):
+                continue
+
+            if item.get("size", 0) > 200000:
+                continue
+
+            candidates.append(file_path)
+
+        candidates.sort(
+            key=lambda path: (
+                os.path.basename(path).lower() not in priority_names,
+                path.count("/"),
+                path.lower()
+            )
+        )
+
+        # Fetch selected source files through GitHub Contents API
+        for file_path in candidates[:max_files]:
+            content_url = (
+                f"https://api.github.com/repos/{owner}/{repo}"
+                f"/contents/{file_path}"
             )
 
-            if result.returncode != 0:
-                print(f"Clone failed for {repo}: {result.stderr[:200]}")
-                return {}
-
-            candidates = []
-
-            for root, dirs, files in os.walk(temp_dir):
-                dirs[:] = [
-                    directory for directory in dirs
-                    if directory.lower() not in ignored_directories
-                ]
-
-                for filename in files:
-                    extension = os.path.splitext(filename)[1].lower()
-
-                    if extension not in allowed_extensions:
-                        continue
-
-                    full_path = os.path.join(root, filename)
-                    relative_path = os.path.relpath(
-                        full_path, temp_dir
-                    )
-
-                    lower_name = filename.lower()
-
-                    if (
-                        lower_name.startswith("test_")
-                        or lower_name.endswith("_test.py")
-                        or lower_name.endswith(".min.js")
-                        or lower_name.endswith(".min.css")
-                        or lower_name.endswith(".map")
-                        or lower_name.startswith(("bundle.", "vendor."))
-                    ):
-                        continue
-
-                    try:
-                        if os.path.getsize(full_path) > 200000:
-                            continue
-                    except OSError:
-                        continue
-
-                    candidates.append(relative_path)
-
-            candidates.sort(
-                key=lambda path: (
-                    os.path.basename(path).lower() not in priority_names,
-                    path.count(os.sep),
-                    path.lower()
+            try:
+                file_response = requests.get(
+                    content_url,
+                    headers=headers,
+                    params={"ref": default_branch},
+                    timeout=20
                 )
-            )
 
-            for relative_path in candidates[:max_files]:
-                full_path = os.path.join(temp_dir, relative_path)
-
-                try:
-                    with open(
-                        full_path, "r", encoding="utf-8",
-                        errors="replace"
-                    ) as source_file:
-                        source_content[relative_path] = source_file.read(
-                            20000
-                        )
-                except OSError:
+                if file_response.status_code != 200:
                     continue
 
-    except subprocess.TimeoutExpired:
-        print(f"Clone timed out for {repo}")
+                file_data = file_response.json()
+
+                if file_data.get("encoding") != "base64":
+                    continue
+
+                encoded_content = file_data.get("content", "")
+                decoded_content = base64.b64decode(
+                    encoded_content
+                ).decode("utf-8", errors="replace")
+
+                source_content[file_path] = decoded_content[:20000]
+
+            except Exception as error:
+                print(f"Source file retrieval failed ({file_path}): {error}")
+                continue
+
     except Exception as error:
-        print(f"Git source extraction error ({repo}): {error}")
+        print(f"GitHub API source extraction error ({repo}): {error}")
 
     return source_content
 
@@ -234,9 +343,10 @@ def extract_github_skills(
     github_url: str, max_files_per_repo: int = 5
 ) -> dict:
     """
-    Discover public repositories from the GitHub profile page,
-    clone each repository once, and extract source-code evidence.
+    Discover public repositories using the authenticated GitHub API,
+    clone each public repository, and extract source-code evidence.
     """
+
     match = re.search(
         r"github\.com/([^/?#]+)",
         github_url
@@ -327,39 +437,113 @@ def extract_github_skills(
 
     evidence = []
     discovered_skills = set()
+    documented_skill_terms = {
+        "Python": ["python"],
+        "JavaScript": ["javascript", "js"],
+        "Java": ["java"],
+        "Flask": ["flask"],
+        "FastAPI": ["fastapi"],
+        "Django": ["django"],
+        "React": ["react", "reactjs"],
+        "Node.js": ["node.js", "nodejs"],
+        "Express.js": ["express.js", "express"],
+        "SQLite": ["sqlite", "sqlite3"],
+        "MySQL": ["mysql"],
+        "Pandas": ["pandas"],
+        "NumPy": ["numpy"],
+        "Scikit-learn": ["scikit-learn", "sklearn"],
+        "PyTorch": ["pytorch", "torch"],
+        "TensorFlow": ["tensorflow"],
+        "ChromaDB": ["chromadb", "chroma db"],
+        "HTML": ["html"],
+        "CSS": ["css"]
+    }
+
+    dependency_skill_map = {"flask": "Flask", "fastapi": "FastAPI", "django": "Django", "react": "React", "react-dom": "React", "express": "Express.js", "chromadb": "ChromaDB", "scikit-learn": "Scikit-learn", "sklearn": "Scikit-learn", "pandas": "Pandas", "numpy": "NumPy", "torch": "PyTorch", "tensorflow": "TensorFlow", "pymysql": "MySQL", "mysql-connector-python": "MySQL","ejs": "EJS","eslint": "Code Quality","mocha": "Testing",}
+
 
     try:
-        profile_url = f"https://github.com/{username}?tab=repositories"
+        auth_response = requests.get(
+            "https://api.github.com/user",headers=get_github_api_headers(),timeout=15
+        )
+        auth_response.raise_for_status()
+
+        authenticated_username = auth_response.json().get("login")
+
+        if not authenticated_username or authenticated_username.lower() != username.lower():
+            raise ValueError(
+                "GitHub URL must belong to the authenticated GitHub account."
+            )
+        api_url = (
+            f"https://api.github.com/users/{username}/repos"
+            "?sort=updated&per_page=100"
+        )
 
         response = requests.get(
-            profile_url,
-            headers={"User-Agent": "HireSense"},
+            api_url,
+            headers=get_github_api_headers(),
             timeout=20
         )
 
         if response.status_code != 200:
-            print(f"GitHub profile request failed: {response.status_code}")
+            print(f"GitHub repository API failed: {response.status_code}")
             return {"skills": [], "evidence": []}
 
-        repository_names = sorted(set(re.findall(
-            rf'href="/{re.escape(username)}/([A-Za-z0-9_.-]+)"',
-            response.text
-        )))
-
-        ignored_repositories = {
-            "issues", "projects", "packages", "settings"
-        }
+        repositories = response.json()
 
         repository_names = [
-            name for name in repository_names
-            if name.lower() not in ignored_repositories
+            repo["name"]
+            for repo in repositories
+            if repo.get("name")
         ]
 
     except Exception as error:
         print(f"GitHub repository discovery error: {error}")
         return {"skills": [], "evidence": []}
 
+
     for repo_name in repository_names:
+                # README evidence: documented skills
+        readme = get_github_readme(username, repo_name)
+
+        if readme:
+            for skill, terms in documented_skill_terms.items():
+                if any(
+                    re.search(
+                        r"(?<!\w)" + re.escape(term) + r"(?!\w)",
+                        readme,
+                        re.IGNORECASE
+                    )
+                    for term in terms
+                ):
+                    discovered_skills.add(skill)
+
+                    evidence.append({
+                        "skill": skill,
+                        "repository": repo_name,
+                        "file": "README.md",
+                        "evidence_type": "documented"
+                    })
+
+        # Dependency evidence: declared packages
+        dependencies = get_github_repo_dependencies(
+            username, repo_name
+        )
+
+        for dependency in dependencies:
+            normalized_dependency = dependency.lower().replace("_", "-")
+
+            skill = dependency_skill_map.get(normalized_dependency)
+
+            if skill:
+                discovered_skills.add(skill)
+
+                evidence.append({
+                    "skill": skill,
+                    "repository": repo_name,
+                    "file": "dependency configuration",
+                    "evidence_type": "dependency"
+                })
         source_files = get_github_source_content(
             username,
             repo_name,
@@ -404,7 +588,11 @@ def get_github_projects(github_url: str) -> str:
     )
 
     try:
-        response = requests.get(api_url, timeout=10)
+        response = requests.get(
+            api_url,
+            headers=get_github_api_headers(),
+            timeout=10
+        )
 
         if response.status_code != 200:
             return ""

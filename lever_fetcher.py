@@ -1,8 +1,9 @@
 
 import re
 import requests
-
+from job_type_utils import normalize_job_type
 from datetime import datetime, timezone
+from job_skill_extractor import extract_job_skills
 from html import unescape
 
 
@@ -67,7 +68,12 @@ def fetch_lever_jobs(site="palantir", query=None, max_results=100):
             )
 
             location = categories.get("location") or ""
+            cleaned_description = clean_html(description)
 
+            extracted_skills = extract_job_skills(
+                title=title,
+                description=cleaned_description
+            )
             searchable_text = (
                 f"{title} {description} {location} "
                 f"{categories.get('team', '')} "
@@ -95,9 +101,12 @@ def fetch_lever_jobs(site="palantir", query=None, max_results=100):
                 "title": title,
                 "company": site,
                 "location": location,
-                "job_type": categories.get("commitment", ""),
-                "skills": [],
-                "description": clean_html(description),
+                "job_type": normalize_job_type(
+                    title=title,
+                    employment_type=categories.get("commitment", "")
+                ),
+                "skills": extracted_skills,
+                "description": cleaned_description,
                 "keywords": " ".join(
                     str(value)
                     for value in [
