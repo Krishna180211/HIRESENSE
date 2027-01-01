@@ -802,6 +802,8 @@ app.post("/api/jobs/search", async (req, res) => {
         });
     }
 
+    console.log("[Job search debug] Request entered Express route.");
+
     const sessionId = req.headers["x-session-id"];
     let candidateProfile = null;
 
@@ -813,6 +815,8 @@ app.post("/api/jobs/search", async (req, res) => {
             .update(sessionId)
             .digest("hex");
 
+        console.log("[Job search debug] Starting PostgreSQL session lookup.");
+
         const profileResult = await authPool.query(
             `SELECT p.profile_data
              FROM user_sessions s
@@ -823,6 +827,7 @@ app.post("/api/jobs/search", async (req, res) => {
         );
 
         candidateProfile = profileResult.rows[0]?.profile_data || null;
+        console.log("[Job search debug] PostgreSQL session lookup completed.");
     }
 
     try {
