@@ -195,7 +195,10 @@ function initializeVectorIndex() {
 }
 
 function runJobSearchWorker(request) {
+    console.log("[Job search debug] Worker task queued.");
+
     const task = jobSearchQueue.then(async () => {
+        console.log("[Job search debug] Worker queue task started.");
         if (!vectorInitializationPromise) {
             const error = new Error(
                 "Vector index initialization has not started."
@@ -204,7 +207,11 @@ function runJobSearchWorker(request) {
             throw error;
         }
 
+        console.log("[Job search debug] Waiting for vector initialization.");
         const initialization = await vectorInitializationPromise;
+        console.log(
+            `[Job search debug] Vector initialization result: ready=${initialization.ready}`
+        );
 
         if (!initialization.ready) {
             const error = new Error(
@@ -215,15 +222,21 @@ function runJobSearchWorker(request) {
         }
 
         return new Promise((resolve, reject) => {
+            console.log("[Job search debug] Starting Python worker.");
             const worker = startJobSearchWorker();
 
+            console.log("[Job search debug] Python worker obtained.");
             jobSearchActiveRequest = { resolve, reject };
 
+            console.log("[Job search debug] Writing request to Python worker.");
             worker.stdin.write(
                 JSON.stringify(request) + "\n",
                 error => {
                     if (error) {
+                        console.error("[Job search debug] Worker stdin write failed:", error.message);
                         finishJobSearchRequest(error);
+                    } else {
+                        console.log("[Job search debug] Request written to Python worker.");
                     }
                 }
             );
