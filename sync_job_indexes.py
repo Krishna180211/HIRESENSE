@@ -139,7 +139,7 @@ def sync_job_indexes(database_path=None, vector_db_path=None):
 
             embedding_batch_size = max(
                 1,
-                int(os.getenv("HIRESENSE_EMBEDDING_BATCH_SIZE", "1"))
+                int(os.getenv("HIRESENSE_EMBEDDING_BATCH_SIZE", "8"))
             )
 
             upsert_batch_size = max(
