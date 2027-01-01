@@ -1,6 +1,5 @@
 
 import json
-from pathlib import Path
 from project_paths import VECTOR_DB_PATH
 
 from datasetrag import query_rag_system_dynamic
@@ -24,16 +23,11 @@ def search_jobs(
 ):
     """
     Read-only bridge to the existing HireSense retrieval engine.
-    Uses PostgreSQL for job data and ChromaDB for semantic search.
+    Uses PostgreSQL for job data and optional ChromaDB semantic search.
     """
 
     if not query or not query.strip():
         raise ValueError("Search query cannot be empty.")
-
-    if not Path(VECTOR_DATABASE).is_dir():
-        raise FileNotFoundError(
-            f"Production vector database not found: {VECTOR_DATABASE}"
-        )
 
     if not isinstance(top_k, int) or not 1 <= top_k <= 100:
         raise ValueError("top_k must be an integer between 1 and 100.")

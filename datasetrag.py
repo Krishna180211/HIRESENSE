@@ -331,33 +331,40 @@ def query_rag_system_dynamic(
     vector_database_path = vector_database_path or vector_db_dir
 
     # ---------------------------------
-    # 1. Semantic search
+    # 1. Semantic search (optional)
     # ---------------------------------
 
-    chroma_client = chromadb.PersistentClient(
-        path=vector_database_path
-    )
-
-    collection = chroma_client.get_collection(
-        name="job_embeddings"
-    )
-
     semantic_job_ids = []
+    results = None
+    SEMANTIC_DISTANCE_THRESHOLD = 1.25
 
-    total_vectors = collection.count()
-
-    if total_vectors > 0:
-
-        query_embedding = get_embedding_model().encode(
-            [user_prompt]
-        ).tolist()
-
-        results = collection.query(
-            query_embeddings=query_embedding,
-            n_results=total_vectors
+    try:
+        chroma_client = chromadb.PersistentClient(
+            path=vector_database_path
         )
 
-        SEMANTIC_DISTANCE_THRESHOLD = 1.25
+        collection = chroma_client.get_collection(
+            name="job_embeddings"
+        )
+
+        total_vectors = collection.count()
+
+        if total_vectors > 0:
+            query_embedding = get_embedding_model().encode(
+                [user_prompt]
+            ).tolist()
+
+            results = collection.query(
+                query_embeddings=query_embedding,
+                n_results=total_vectors
+            )
+
+    except Exception as error:
+        print(
+            "ChromaDB semantic search unavailable. "
+            "Using PostgreSQL keyword fallback:",
+            error
+        )
 
     eligible_job_ids = set()
 
@@ -380,22 +387,23 @@ def query_rag_system_dynamic(
         finally:
             connection.close()
 
-    semantic_job_ids = [
-        str(metadata["db_job_id"])
-        for metadata, distance in zip(
-            results["metadatas"][0],
-            results["distances"][0]
-        )
-        if (
-            metadata
-            and metadata.get("db_job_id") is not None
-            and distance <= SEMANTIC_DISTANCE_THRESHOLD
-            and (
-                not require_application_url
-                or str(metadata["db_job_id"]) in eligible_job_ids
+    if results is not None:
+        semantic_job_ids = [
+            str(metadata["db_job_id"])
+            for metadata, distance in zip(
+                results["metadatas"][0],
+                results["distances"][0]
             )
-        )
-    ]
+            if (
+                metadata
+                and metadata.get("db_job_id") is not None
+                and distance <= SEMANTIC_DISTANCE_THRESHOLD
+                and (
+                    not require_application_url
+                    or str(metadata["db_job_id"]) in eligible_job_ids
+                )
+            )
+        ]
 
     # ---------------------------------
     # 2. FTS5 keyword search
