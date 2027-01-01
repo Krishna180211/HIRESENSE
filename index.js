@@ -199,26 +199,18 @@ function runJobSearchWorker(request) {
 
     const task = jobSearchQueue.then(async () => {
         console.log("[Job search debug] Worker queue task started.");
-        if (!vectorInitializationPromise) {
-            const error = new Error(
-                "Vector index initialization has not started."
-            );
-            error.code = "VECTOR_INDEX_NOT_READY";
-            throw error;
-        }
+        if (process.env.NODE_ENV !== "production") {
+            if (!vectorInitializationPromise) {
+                throw new Error("Vector index initialization has not started.");
+            }
 
-        console.log("[Job search debug] Waiting for vector initialization.");
-        const initialization = await vectorInitializationPromise;
-        console.log(
-            `[Job search debug] Vector initialization result: ready=${initialization.ready}`
-        );
+            const initialization = await vectorInitializationPromise;
 
-        if (!initialization.ready) {
-            const error = new Error(
-                `Vector index initialization failed: ${initialization.error}`
-            );
-            error.code = "VECTOR_INDEX_NOT_READY";
-            throw error;
+            if (!initialization.ready) {
+                throw new Error(
+                    `Vector index initialization failed: ${initialization.error}`
+                );
+            }
         }
 
         return new Promise((resolve, reject) => {
@@ -388,6 +380,14 @@ app.get("/api/health", (req, res) => {
 });
 app.get("/api/ready", async (req, res) => {
     try {
+        if (process.env.NODE_ENV === "production") {
+            await authPool.query("SELECT 1");
+            return res.json({
+                success: true,
+                ready: true,
+                message: "HireSense is ready (PostgreSQL)."
+            });
+        }
         if (!vectorInitializationPromise) {
             return res.status(503).json({
                 success: false,
@@ -910,16 +910,24 @@ app.use((error, req, res, next) => {
 });
 
 // Start synchronization once without blocking the HTTP server.
-vectorInitializationPromise = initializeVectorIndex().then(
-    () => ({ ready: true, error: null }),
-    error => {
-        console.error(
-            "Vector index initialization failed:",
-            error.message
-        );
-        return { ready: false, error: error.message };
-    }
-);
+if (process.env.NODE_ENV === "production") {
+    console.log("Production mode: skipping ChromaDB synchronization.");
+    vectorInitializationPromise = Promise.resolve({
+        ready: true,
+        error: null
+    });
+} else {
+    vectorInitializationPromise = initializeVectorIndex().then(
+        () => ({ ready: true, error: null }),
+        error => {
+            console.error(
+                "Vector index initialization failed:",
+                error.message
+            );
+            return { ready: false, error: error.message };
+        }
+    );
+}
 
 const server = app.listen(PORT, () => {
     console.log(`HireSense API running on port ${PORT}`);

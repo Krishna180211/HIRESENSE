@@ -338,33 +338,34 @@ def query_rag_system_dynamic(
     results = None
     SEMANTIC_DISTANCE_THRESHOLD = 1.25
 
-    try:
-        chroma_client = chromadb.PersistentClient(
-            path=vector_database_path
-        )
-
-        collection = chroma_client.get_collection(
-            name="job_embeddings"
-        )
-
-        total_vectors = collection.count()
-
-        if total_vectors > 0:
-            query_embedding = get_embedding_model().encode(
-                [user_prompt]
-            ).tolist()
-
-            results = collection.query(
-                query_embeddings=query_embedding,
-                n_results=total_vectors
+    if os.getenv("NODE_ENV", "").lower() != "production":
+        try:
+            chroma_client = chromadb.PersistentClient(
+                path=vector_database_path
             )
 
-    except Exception as error:
-        print(
-            "ChromaDB semantic search unavailable. "
-            "Using PostgreSQL keyword fallback:",
-            error
-        )
+            collection = chroma_client.get_collection(
+                name="job_embeddings"
+            )
+
+            total_vectors = collection.count()
+
+            if total_vectors > 0:
+                query_embedding = get_embedding_model().encode(
+                    [user_prompt]
+                ).tolist()
+
+                results = collection.query(
+                    query_embeddings=query_embedding,
+                    n_results=total_vectors
+                )
+
+        except Exception as error:
+            print(
+                "ChromaDB semantic search unavailable. "
+                "Using PostgreSQL keyword fallback:",
+                error
+            )
 
     eligible_job_ids = set()
 
