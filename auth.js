@@ -230,7 +230,7 @@ router.post("/forgot-password", async (req, res) => {
                     console.error("Password reset email configuration is incomplete.");
                 } else {
                     const resetUrl =
-                        `${baseUrl.replace(/\/+$/, "")}/index.html?resetToken=${token}`;
+                        `${baseUrl.replace(/\/+$/, "")}/?resetToken=${token}`;
 
                     try {
                         const emailResponse = await fetch(
