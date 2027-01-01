@@ -5,7 +5,7 @@ services:
     plan: free
     buildCommand: npm ci && python --version && python -m pip install -r requirements-api.txt
     startCommand: node index.js
-    healthCheckPath: /api/ready
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production

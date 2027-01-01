@@ -159,7 +159,7 @@ function initializeVectorIndex() {
         const syncProcess = spawn(
             pythonPath,
             ["sync_job_indexes.py"],
-            { cwd: __dirname, env: process.env }
+            { cwd: __dirname, env: { ...process.env, PYTHONUNBUFFERED: "1" } }
         );
 
         syncProcess.stdout.on("data", data => {
