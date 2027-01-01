@@ -320,6 +320,60 @@ def detect_job_role_families(title):
     return detect_role_families(title)
 
 
+def rank_jobs_for_query(query, jobs):
+    """
+    Rank manual search results by job-title relevance, then location,
+    then the existing hybrid retrieval score.
+
+    International results remain eligible and are not removed.
+    """
+
+    query_text = str(query or "").lower()
+    query_families = detect_role_families(query_text)
+
+    ignored_terms = {
+        "job", "jobs", "role", "roles", "opportunity", "opportunities",
+        "in", "at", "near", "for", "with", "the", "and", "or",
+        "remote", "india", "developer", "engineer"
+    }
+
+    query_tokens = set(re.findall(r"[a-z0-9+#.]+", query_text))
+    query_tokens -= ignored_terms
+
+    def relevance_score(job):
+        title = str(job.get("Title") or "").lower()
+        title_tokens = set(re.findall(r"[a-z0-9+#.]+", title))
+
+        overlap = 0.0
+        if query_tokens:
+            overlap = (
+                len(query_tokens.intersection(title_tokens))
+                / len(query_tokens)
+            ) * 100
+
+        job_families = detect_job_role_families(title)
+        family_match = bool(query_families.intersection(job_families))
+
+        # A matching technical role family provides meaningful relevance
+        # even when the title uses different wording.
+        if family_match:
+            overlap = max(overlap, 75.0)
+
+        return round(overlap, 2)
+
+    for job in jobs:
+        job["query_relevance_score"] = relevance_score(job)
+
+    return sorted(
+        jobs,
+        key=lambda job: (
+            -job["query_relevance_score"],
+            get_job_location_priority(job.get("Location")),
+            -float(job.get("hybrid_score") or 0)
+        )
+    )
+
+
 def calculate_role_relevance_score(candidate_profile, job):
     """
     Compare candidate technical families against the job title.

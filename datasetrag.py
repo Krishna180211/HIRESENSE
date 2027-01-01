@@ -19,7 +19,8 @@ from collections import Counter
 from skill_matching import skill_matches
 from candidate_ranking import (
     build_candidate_profile,
-    rank_jobs_for_candidate
+    rank_jobs_for_candidate,
+    rank_jobs_for_query
 )
 
 # Load environment variables. Gemini is initialized only when LLM analysis is requested.
@@ -624,6 +625,13 @@ def query_rag_system_dynamic(
         print("\nCANDIDATE RANKING APPLIED")
         print("ATS scores calculated:", len(ats_scores))
         print("Eligible jobs:", len(ranked_jobs))
+
+    else:
+        # Manual searches use the search query, not a fabricated profile.
+        ranked_jobs = rank_jobs_for_query(user_prompt, ranked_jobs)
+        print("\nMANUAL QUERY RANKING APPLIED")
+        print("Query:", user_prompt)
+        print("Ranked results:", len(ranked_jobs))
 
 
     # ---------------------------------
