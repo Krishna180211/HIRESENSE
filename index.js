@@ -77,6 +77,7 @@ function startJobSearchWorker() {
     jobSearchOutputBuffer = "";
 
     worker.stdout.on("data", data => {
+        console.log(`[Job search debug] Python stdout received: ${data.length} bytes`);
         jobSearchOutputBuffer += data.toString();
 
         const lines = jobSearchOutputBuffer.split("\n");
@@ -96,6 +97,10 @@ function startJobSearchWorker() {
                 worker.kill();
                 return;
             }
+
+            console.log(
+                `[Job search debug] Worker JSON parsed; jobs=${Array.isArray(result.jobs) ? result.jobs.length : "invalid"}`
+            );
 
             if (result.error) {
                 finishJobSearchRequest(new Error(result.error));
@@ -836,6 +841,8 @@ app.post("/api/jobs/search", async (req, res) => {
         if (!Array.isArray(result.jobs)) {
             throw new Error("Invalid jobs response from Python worker.");
         }
+
+        console.log(`[Job search debug] Sending HTTP response; jobs=${result.jobs.length}`);
 
         res.json({
             success: true,
