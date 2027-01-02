@@ -509,6 +509,28 @@ class TestCandidateRanking(unittest.TestCase):
             calculate_role_relevance_score(profile, job), 5
         )
 
+    def test_unrelated_internship_score_is_capped(self):
+        profile = {
+            "experience_years": 0,
+            "resume_text": "Python developer with AI projects",
+            "skills": ["Python", "RAG"]
+        }
+        job = {
+            "JobID": "DEPLOY",
+            "Title": "Deployment Strategist, Internship",
+            "Skills": "Python, SQL",
+            "YearsOfExperience": "0-1",
+            "Location": "Paris",
+            "hybrid_score": 99
+        }
+
+        results = rank_jobs_for_candidate(
+            profile, [job], {"DEPLOY": 99}
+        )
+
+        self.assertEqual(results[0]["role_relevance_score"], 5)
+        self.assertLessEqual(results[0]["final_score"], 45)
+
     def test_data_engineer_title_remains_relevant(self):
         from candidate_ranking import calculate_role_relevance_score
 

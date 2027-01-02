@@ -482,6 +482,11 @@ def rank_jobs_for_candidate(candidate_profile, jobs, ats_scores=None):
         elif any(word in title for word in senior_keywords):
             final_score -= 8
 
+        # Prevent unrelated business roles from ranking highly
+        # solely because of generic technical skill overlap.
+        if role_relevance_score <= 5:
+            final_score = min(final_score, 45)
+
         final_score = max(0, min(100, final_score))
 
         ranked_job = job.copy()
