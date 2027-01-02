@@ -142,6 +142,7 @@ function finishJobSearchRequest(error, result) {
 
     if (!active) return;
 
+    if (active.timer) clearTimeout(active.timer);
     jobSearchActiveRequest = null;
 
     if (error) {
@@ -218,7 +219,14 @@ function runJobSearchWorker(request) {
             const worker = startJobSearchWorker();
 
             console.log("[Job search debug] Python worker obtained.");
-            jobSearchActiveRequest = { resolve, reject };
+            const activeRequest = { resolve, reject, worker, timer: null };
+            jobSearchActiveRequest = activeRequest;
+            activeRequest.timer = setTimeout(() => {
+                if (jobSearchActiveRequest !== activeRequest) return;
+                console.error("[Job search debug] Python worker timed out.");
+                finishJobSearchRequest(new Error("Job search timed out. Please try again."));
+                worker.kill();
+            }, 90000);
 
             console.log("[Job search debug] Writing request to Python worker.");
             worker.stdin.write(
@@ -422,32 +430,35 @@ app.get("/api/ready", async (req, res) => {
 // Run the Python resume extraction bridge.
 function extractResumeProfile(pdfPath) {
     return new Promise((resolve, reject) => {
-        const python = spawn(
-            process.env.PYTHON_PATH || path.join(__dirname, "venv", "bin", "python"),
-            ["resume_profile_bridge.py", pdfPath],
-            { cwd: __dirname }
-        );
+        console.log("[Job search debug] Starting Python worker.");
+        const worker = startJobSearchWorker();
 
-        let output = "";
-        let errors = "";
+        jobSearchActiveRequest = { resolve, reject };
 
-        python.stdout.on("data", data => output += data);
-        python.stderr.on("data", data => errors += data);
+        const timer = setTimeout(() => {
+            console.error("[Job search debug] Python worker timed out.");
+            finishJobSearchRequest(
+                new Error("Job search timed out. Please try again.")
+            );
+            worker.kill();
+        }, 90000);
 
-        python.on("error", reject);
+        const originalResolve = resolve;
+        const originalReject = reject;
 
-        python.on("close", code => {
-            if (code !== 0) {
-                return reject(
-                    new Error(errors.slice(-2000) || "Resume extraction failed.")
-                );
-            }
+        resolve = result => {
+            clearTimeout(timer);
+            originalResolve(result);
+        };
 
-            try {
-                resolve(JSON.parse(output));
-            } catch {
-                reject(new Error("Invalid response from resume extractor."));
-            }
+        reject = error => {
+            clearTimeout(timer);
+            originalReject(error);
+        };
+
+        worker.stdin.write(JSON.stringify(request) + "\n", error => {
+            if (error) finishJobSearchRequest(error);
+            else console.log("[Job search debug] Request written to Python worker.");
         });
     });
 }
