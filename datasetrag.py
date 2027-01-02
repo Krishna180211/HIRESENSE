@@ -220,7 +220,8 @@ def search_jobs_fts5(
     user_query: str,
     limit: int = 20,
     database_path: str = None,
-    require_application_url: bool = False
+    require_application_url: bool = False,
+    location: str = None
 ):
     """
     Search jobs using PostgreSQL full-text search and the GIN index.
@@ -268,6 +269,25 @@ def search_jobs_fts5(
             'AND TRIM("ApplicationURL") != %s'
         )
         params.append("")
+
+    if location and location.strip():
+        normalized_location = location.strip().lower()
+
+        if normalized_location in ("india", "in"):
+            conditions.append(
+                '(LOWER("Location") LIKE %s '
+                'OR "Source" IN (\'Adzuna\', \'Jooble\'))'
+            )
+        elif normalized_location in ("bengaluru", "bangalore"):
+            conditions.append(
+                '(LOWER("Location") LIKE %s '
+                'OR LOWER("Location") LIKE %s)'
+            )
+            params.extend(["%bengaluru%", "%bangalore%"])
+
+        else:
+            conditions.append('LOWER("Location") LIKE %s')
+            params.append("%" + normalized_location + "%")
 
     params.append(limit)
 
@@ -415,7 +435,8 @@ def query_rag_system_dynamic(
         user_prompt,
         limit=100,
         database_path=database_path,
-        require_application_url=require_application_url
+        require_application_url=require_application_url,
+        location=location
     )
 
     # ---------------------------------
