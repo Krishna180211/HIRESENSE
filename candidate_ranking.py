@@ -298,7 +298,7 @@ def detect_job_role_families(title):
         ],
         "consulting": [
             "solutions consultant", "management consultant",
-            "business consultant"
+            "business consultant", "deployment strategist"
         ],
         "economics": [
             "antitrust", "competition economics",

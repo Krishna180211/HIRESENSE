@@ -6,7 +6,8 @@ from candidate_ranking import (
     parse_experience,
     check_job_eligibility,
     calculate_experience_score,
-    rank_jobs_for_candidate
+    rank_jobs_for_candidate,
+    rank_jobs_for_query
 )
 
 
@@ -281,6 +282,145 @@ class TestCandidateRanking(unittest.TestCase):
 
         self.assertEqual(results[0]["JobID"], "J1")
 
+
+    def test_technical_candidate_matches_ai_role(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer with Agentic AI, LLM and RAG projects",
+            "project_text": "Built an AI chatbot using Python and RAG",
+            "skills": ["Python", "Agentic AI", "RAG"]
+        }
+
+        job = {
+            "Title": "Junior AI Engineer",
+            "Skills": "Python, Machine Learning, LLM"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 100
+        )
+
+    def test_technical_candidate_matches_web_role(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "JavaScript and React web developer",
+            "skills": ["JavaScript", "React", "Node.js"]
+        }
+
+        job = {
+            "Title": "Junior Full Stack Developer",
+            "Skills": "React, Node.js, JavaScript"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 100
+        )
+
+    def test_sales_role_is_demoted_for_technical_candidate(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer and AI engineer",
+            "skills": ["Python", "Machine Learning", "RAG"]
+        }
+
+        job = {
+            "Title": "Sales Account Executive",
+            "Skills": "Lead generation, prospecting, sales"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 5
+        )
+
+    def test_ambiguous_job_role_remains_neutral(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer",
+            "skills": ["Python"]
+        }
+
+        job = {
+            "Title": "Graduate Associate",
+            "Skills": ""
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 50
+        )
+
+    def test_role_relevance_changes_ranking(self):
+        profile = {
+            "experience_years": 0,
+            "preferred_job_type": "Full-time",
+            "resume_text": "Python developer with AI and RAG projects",
+            "skills": ["Python", "Agentic AI", "RAG"]
+        }
+
+        jobs = [
+            {
+                "JobID": "SALES",
+                "Title": "Sales Account Executive",
+                "Skills": "Lead generation, sales",
+                "YearsOfExperience": "0-1",
+                "JobType": "Full-time",
+                "Location": "Chennai",
+                "hybrid_score": 90
+            },
+            {
+                "JobID": "AI",
+                "Title": "Junior AI Engineer",
+                "Skills": "Python, RAG, Machine Learning",
+                "YearsOfExperience": "0-1",
+                "JobType": "Full-time",
+                "Location": "Chennai",
+                "hybrid_score": 75
+            }
+        ]
+
+        results = rank_jobs_for_candidate(
+            profile, jobs, {"SALES": 95, "AI": 80}
+        )
+
+        self.assertEqual(results[0]["JobID"], "AI")
+        self.assertEqual(results[0]["role_relevance_score"], 100)
+        self.assertEqual(results[1]["role_relevance_score"], 5)
+
+    def test_india_first_ordering_survives_role_relevance(self):
+        profile = {
+            "experience_years": 0,
+            "resume_text": "Python developer",
+            "skills": ["Python"]
+        }
+
+        jobs = [
+            {
+                "JobID": "INTERNATIONAL",
+                "Title": "Python Developer",
+                "Skills": "Python",
+                "YearsOfExperience": "0-1",
+                "Location": "London",
+                "hybrid_score": 95
+            },
+            {
+                "JobID": "INDIA",
+                "Title": "Python Developer",
+                "Skills": "Python",
+                "YearsOfExperience": "0-1",
+                "Location": "Chennai",
+                "hybrid_score": 60
+            }
+        ]
+
+        results = rank_jobs_for_candidate(profile, jobs)
+
+        self.assertEqual(results[0]["JobID"], "INDIA")
+        self.assertEqual(results[1]["JobID"], "INTERNATIONAL")
+
+
     def test_fresher_eligibility(self):
         profile = {
             "experience_years": 0,
@@ -303,6 +443,208 @@ class TestCandidateRanking(unittest.TestCase):
 
         self.assertFalse(
             check_job_eligibility(profile, experienced_job)["eligible"]
+        )
+
+    def test_business_operations_role_is_demoted_despite_python_sql(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer with AI and RAG projects",
+            "skills": ["Python", "SQL", "Agentic AI", "RAG"]
+        }
+        job = {
+            "Title": "Intern Strategic Projects & Business Operations",
+            "Skills": "Python, SQL, data analytics"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 5
+        )
+
+    def test_solutions_consultant_is_not_mistaken_for_data_role(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer with AI projects",
+            "skills": ["Python", "SQL", "RAG"]
+        }
+        job = {
+            "Title": "Senior Solutions Consultant",
+            "Skills": "Python, SQL, machine learning"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 5
+        )
+
+    def test_economics_role_is_demoted_despite_technical_keywords(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer",
+            "skills": ["Python", "SQL"]
+        }
+        job = {
+            "Title": "Senior Associate - Antitrust & Competition Economics",
+            "Skills": "Python, SQL, data analysis"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 5
+        )
+
+    def test_deployment_strategist_is_demoted(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer with AI projects",
+            "skills": ["Python", "RAG"]
+        }
+        job = {
+            "Title": "Deployment Strategist",
+            "Skills": "Python, SQL"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 5
+        )
+
+    def test_data_engineer_title_remains_relevant(self):
+        from candidate_ranking import calculate_role_relevance_score
+
+        profile = {
+            "resume_text": "Python developer with SQL projects",
+            "skills": ["Python", "SQL"]
+        }
+        job = {
+            "Title": "Junior Data Engineer",
+            "Skills": "Python, SQL, ETL"
+        }
+
+        self.assertEqual(
+            calculate_role_relevance_score(profile, job), 100
+        )
+
+
+
+    def test_senior_role_gets_lower_score_for_fresher(self):
+        self.assertEqual(
+            calculate_experience_score(
+                {"experience_years": 0},
+                {"Title": "Senior Data Engineer"}
+            ),
+            15
+        )
+
+    def test_senior_role_penalty_applies_with_numeric_requirement(self):
+        self.assertEqual(
+            calculate_experience_score(
+                {"experience_years": 0},
+                {
+                    "Title": "Senior Data Engineer",
+                    "YearsOfExperience": "0-1"
+                }
+            ),
+            15
+        )
+
+    def test_entry_level_role_keeps_high_experience_score(self):
+        self.assertEqual(
+            calculate_experience_score(
+                {"experience_years": 0},
+                {
+                    "Title": "Junior Python Developer",
+                    "YearsOfExperience": "0-1"
+                }
+            ),
+            100
+        )
+
+    def test_senior_role_remains_eligible_when_experience_unknown(self):
+        result = check_job_eligibility(
+            {"experience_years": 0},
+            {"Title": "Senior Data Engineer"}
+        )
+        self.assertTrue(result["eligible"])
+
+
+
+
+class TestManualQueryRanking(unittest.TestCase):
+
+    def test_matching_job_title_beats_unrelated_high_score(self):
+        jobs = [
+            {
+                "JobID": "CLOUD",
+                "Title": "Senior Cloud Engineer",
+                "Location": "London",
+                "hybrid_score": 99
+            },
+            {
+                "JobID": "PYTHON",
+                "Title": "Python Developer",
+                "Location": "Chennai",
+                "hybrid_score": 60
+            },
+            {
+                "JobID": "PRODUCT",
+                "Title": "Product Engineer",
+                "Location": "Germany",
+                "hybrid_score": 95
+            }
+        ]
+
+        results = rank_jobs_for_query("Python Developer", jobs)
+
+        self.assertEqual(results[0]["JobID"], "PYTHON")
+        self.assertGreater(
+            results[0]["query_relevance_score"],
+            results[1]["query_relevance_score"]
+        )
+
+    def test_india_first_when_role_relevance_matches(self):
+        jobs = [
+            {
+                "JobID": "UK",
+                "Title": "Python Developer",
+                "Location": "London",
+                "hybrid_score": 99
+            },
+            {
+                "JobID": "INDIA",
+                "Title": "Python Developer",
+                "Location": "Chennai",
+                "hybrid_score": 60
+            }
+        ]
+
+        results = rank_jobs_for_query("Python Developer", jobs)
+
+        self.assertEqual(results[0]["JobID"], "INDIA")
+        self.assertEqual(results[1]["JobID"], "UK")
+
+    def test_international_relevant_jobs_are_retained(self):
+        jobs = [
+            {
+                "JobID": "INDIA",
+                "Title": "Python Developer",
+                "Location": "Chennai",
+                "hybrid_score": 80
+            },
+            {
+                "JobID": "UK",
+                "Title": "Python Backend Developer",
+                "Location": "London",
+                "hybrid_score": 90
+            }
+        ]
+
+        results = rank_jobs_for_query("Python Developer", jobs)
+
+        self.assertEqual(len(results), 2)
+        self.assertEqual(
+            {job["JobID"] for job in results},
+            {"INDIA", "UK"}
         )
 if __name__ == "__main__":
     unittest.main()

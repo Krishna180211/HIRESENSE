@@ -628,9 +628,18 @@ function displayJobs(jobList, containerId = "allJobs", personalized = false) {
             ? "Personalised Match Score"
             : "Hybrid Score";
 
-        const skills = (job.Skills || job.Keywords || "")
-            .split(/[, ]+/)
-            .filter(Boolean);
+        const skills = [
+            ...new Map(
+                String(job.Skills || job.Keywords || "")
+                    .split(/[,;|]+/)
+                    .map(skill => skill.trim().replace(/\s+/g, " "))
+                    .filter(Boolean)
+                    .map(skill => [
+                        skill.toLowerCase().replace(/[^a-z0-9+#]/g, ""),
+                        skill
+                    ])
+            ).values()
+        ];
 
         // ATS information from the existing backend
         const atsDetails = job.ats_details || {};
