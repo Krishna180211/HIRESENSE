@@ -430,38 +430,63 @@ app.get("/api/ready", async (req, res) => {
 // Run the Python resume extraction bridge.
 function extractResumeProfile(pdfPath) {
     return new Promise((resolve, reject) => {
-        console.log("[Job search debug] Starting Python worker.");
-        const worker = startJobSearchWorker();
+        fs.readFile(pdfPath, (readError, pdfBuffer) => {
+            if (readError) return reject(readError);
 
-        jobSearchActiveRequest = { resolve, reject };
-
-        const timer = setTimeout(() => {
-            console.error("[Job search debug] Python worker timed out.");
-            finishJobSearchRequest(
-                new Error("Job search timed out. Please try again.")
+            const python = spawn(
+                process.env.PYTHON_PATH ||
+                    path.join(__dirname, "venv", "bin", "python"),
+                ["profile_api_bridge.py"],
+                { cwd: __dirname }
             );
-            worker.kill();
-        }, 90000);
 
-        const originalResolve = resolve;
-        const originalReject = reject;
+            let output = "";
+            let errors = "";
+            let settled = false;
 
-        resolve = result => {
-            clearTimeout(timer);
-            originalResolve(result);
-        };
+            const timer = setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                python.kill();
+                reject(new Error("Resume analysis timed out. Please try again."));
+            }, 90000);
 
-        reject = error => {
-            clearTimeout(timer);
-            originalReject(error);
-        };
+            python.stdout.on("data", data => output += data);
+            python.stderr.on("data", data => errors += data);
 
-        worker.stdin.write(JSON.stringify(request) + "\n", error => {
-            if (error) finishJobSearchRequest(error);
-            else console.log("[Job search debug] Request written to Python worker.");
+            python.on("error", error => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                reject(error);
+            });
+
+            python.on("close", code => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+
+                try {
+                    const response = JSON.parse(output);
+                    if (!response.success) {
+                        return reject(new Error(response.error || "Resume analysis failed."));
+                    }
+                    resolve(response.result);
+                } catch {
+                    reject(new Error(
+                        errors.slice(-2000) || "Invalid response from resume analyzer."
+                    ));
+                }
+            });
+
+            python.stdin.end(JSON.stringify({
+                action: "resume",
+                resume_base64: pdfBuffer.toString("base64")
+            }));
         });
     });
 }
+
 // Run the Python GitHub profile analysis bridge.
 function analyzeGithubProfile(githubUrl) {
     return new Promise((resolve, reject) => {
