@@ -463,17 +463,8 @@ def extract_github_skills(
 
 
     try:
-        auth_response = requests.get(
-            "https://api.github.com/user",headers=get_github_api_headers(),timeout=15
-        )
-        auth_response.raise_for_status()
-
-        authenticated_username = auth_response.json().get("login")
-
-        if not authenticated_username or authenticated_username.lower() != username.lower():
-            raise ValueError(
-                "GitHub URL must belong to the authenticated GitHub account."
-            )
+        # Allow analysis of any public GitHub profile.
+        # GITHUB_TOKEN is optional and only improves API rate limits.
         api_url = (
             f"https://api.github.com/users/{username}/repos"
             "?sort=updated&per_page=100"
