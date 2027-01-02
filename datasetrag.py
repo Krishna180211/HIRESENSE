@@ -865,12 +865,33 @@ def calculate_ats_score(
     found_sections = detect_resume_sections(resume_text)
     section_score = (len(found_sections) / len(essential_sections)) * 100
 
-    project_semantic_score = calculate_project_semantic_skill_match(projects_text, skills_dict) if skills_dict else 0.0
+    is_production = os.getenv("NODE_ENV", "").lower() == "production"
+
+    project_semantic_score = (
+        calculate_project_semantic_skill_match(projects_text, skills_dict)
+        if skills_dict and not is_production else 0.0
+    )
 
     if projects_text.strip():
-        final_score = round((0.40 * keyword_score) + (0.30 * similarity_score) + (0.15 * section_score) + (0.15 * project_semantic_score), 2)
+        if is_production:
+            final_score = round(
+                (0.40 * keyword_score)
+                + (0.45 * similarity_score)
+                + (0.15 * section_score), 2
+            )
+        else:
+            final_score = round(
+                (0.40 * keyword_score)
+                + (0.30 * similarity_score)
+                + (0.15 * section_score)
+                + (0.15 * project_semantic_score), 2
+            )
     else:
-        final_score = round((0.50 * keyword_score) + (0.35 * similarity_score) + (0.15 * section_score), 2)
+        final_score = round(
+            (0.50 * keyword_score)
+            + (0.35 * similarity_score)
+            + (0.15 * section_score), 2
+        )
 
     return {
         "ats_score": final_score,
